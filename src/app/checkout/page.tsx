@@ -159,7 +159,8 @@ export default function CheckoutPage() {
         showToast("Please login to proceed.", "warning");
         return;
       }
-      const { token } = JSON.parse(userStr);
+      const currentUser = JSON.parse(userStr);
+      const { token } = currentUser;
 
       const baseUrl = process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace(/\/api\/?$/, "") : 'http://localhost:5000';
       const API_URL = `${baseUrl}/api`;
@@ -184,7 +185,7 @@ export default function CheckoutPage() {
 
       // Call backend to create Razorpay order only (no DB save yet)
       const createOrderRes = await axios.post(`${API_URL}/v1/payments/create-order`, {
-        total
+        items: orderItems
       }, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -194,33 +195,7 @@ export default function CheckoutPage() {
         return;
       }
 
-      const { razorpayOrder, isMock, key_id } = createOrderRes.data.data;
-
-      if (isMock) {
-        setIsVerifyingPayment(true);
-        const verifyRes = await axios.post(`${API_URL}/v1/payments/verify`, {
-          razorpay_order_id: razorpayOrder.id,
-          razorpay_payment_id: "mock_payment",
-          razorpay_signature: "mock_signature",
-          // Pass order details so backend saves to DB
-          items: orderItems,
-          shippingAddress: orderShippingAddress,
-          subtotal,
-          shippingFee: shipping,
-          total,
-        }, {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
-
-        if (verifyRes.data.success) {
-          clearCart();
-          window.location.href = "/order-success";
-        } else {
-          setIsVerifyingPayment(false);
-          window.location.href = "/order-failure";
-        }
-        return;
-      }
+      const { razorpayOrder, key_id } = createOrderRes.data.data;
 
       const isLoaded = await loadRazorpayScript();
       if (!isLoaded) {
@@ -267,9 +242,9 @@ export default function CheckoutPage() {
           }
         },
         prefill: {
-          name: "Customer",
-          email: "customer@example.com",
-          contact: "9999999999"
+          name: currentUser.name || "",
+          email: currentUser.email || "",
+          contact: currentUser.phone || ""
         },
         theme: {
           color: "#003f20"
