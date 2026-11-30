@@ -19,11 +19,6 @@ const shopLinks = [
   { label: "Body Care", href: "/products?category=body-care" },
 ];
 
-const careLinks = [
-  { label: "Contact Us", href: "/contact-us#top" },
-  { label: "FAQ", href: "/contact-us#faq" },
-];
-
 const contacts = [
   {
     icon: MapPin,
@@ -34,8 +29,8 @@ const contacts = [
   {
     icon: Phone,
     label: "CALL US",
-    value: "+91 9074881551",
-    href: "tel:+919074881551",
+    value: "+91 7510638367",
+    href: "tel:+917510638367",
   },
   {
     icon: Mail,
@@ -101,8 +96,8 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Links Section (Side by side on all screens) */}
-          <div className="lg:col-span-4 grid grid-cols-2 gap-8">
+          {/* Links Section */}
+          <div className="lg:col-span-4">
             {/* Column 2 — Shop Collections */}
             <div>
               <ColumnTitle>SHOP COLLECTIONS</ColumnTitle>
@@ -120,22 +115,6 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Column 3 — Client Care */}
-            <div>
-              <ColumnTitle>CLIENT CARE</ColumnTitle>
-              <ul className="space-y-4">
-                {careLinks.map(({ label, href }) => (
-                  <li key={label}>
-                    <Link
-                      href={href}
-                      className="font-sans font-normal text-base text-ink-600 hover:text-brand-800 transition-colors duration-200"
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
 
           {/* Column 4 — Get In Touch */}

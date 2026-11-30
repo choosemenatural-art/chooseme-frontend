@@ -225,7 +225,7 @@ export default function HeroSection() {
                   />
                 </div>
               </motion.div>
-              <div className="absolute inset-0 bg-black/20" /> {/* overlay */}
+
 
               {/* Content specific to this slide */}
               <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center px-4 pointer-events-none">

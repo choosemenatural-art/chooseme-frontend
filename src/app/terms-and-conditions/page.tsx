@@ -152,7 +152,7 @@ export default function TermsAndConditionsPage() {
               <section>
                 <h2 className="text-2xl font-bold text-ink-900 mb-4">9. Contact Us</h2>
                 <p className="mb-2">Email: <a href="mailto:choosemenatural@gmail.com" className="text-brand-600 hover:text-brand-800 transition-colors">choosemenatural@gmail.com</a></p>
-                <p>Phone: <a href="tel:+919074881551" className="text-brand-600 hover:text-brand-800 transition-colors">9074881551</a></p>
+                <p>Phone: <a href="tel:+917510638367" className="text-brand-600 hover:text-brand-800 transition-colors">+91 7510638367</a></p>
               </section>
             </div>
           </div>

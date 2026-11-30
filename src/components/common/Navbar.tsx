@@ -21,10 +21,13 @@ export default function Navbar() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [allProducts, setAllProducts] = useState<any[]>([]);
   const [liveResults, setLiveResults] = useState<any[]>([]);
+  const [isDesktopSearchFocused, setIsDesktopSearchFocused] = useState(false);
+  const desktopSearchRef = useRef<HTMLInputElement>(null);
+  const wantsProducts = isSearchOpen || isDesktopSearchFocused;
 
   // Fetch products when search opens
   useEffect(() => {
-    if (isSearchOpen && allProducts.length === 0) {
+    if (wantsProducts && allProducts.length === 0) {
       const fetchProducts = async () => {
         try {
           const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
@@ -38,7 +41,7 @@ export default function Navbar() {
       };
       fetchProducts();
     }
-  }, [isSearchOpen, allProducts.length]);
+  }, [wantsProducts, allProducts.length]);
 
   // Update live results when query changes
   useEffect(() => {
@@ -68,6 +71,7 @@ export default function Navbar() {
     router.push(`/products/${id}`);
     setIsSearchOpen(false);
     setSearchQuery("");
+    desktopSearchRef.current?.blur();
   };
 
   useEffect(() => {
@@ -120,6 +124,7 @@ export default function Navbar() {
       router.push(`/products?search=${encodeURIComponent(searchQuery.trim())}`);
       setIsSearchOpen(false);
       setSearchQuery("");
+      desktopSearchRef.current?.blur();
     }
   };
 
@@ -156,12 +161,12 @@ export default function Navbar() {
       {/* ── Logo (Center on Mobile, Left on Desktop) ── */}
       <div className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 flex items-center z-10">
         <Link href="/" className="flex-shrink-0" aria-label="CHOOSEME home">
-          <div className="relative w-56 sm:w-64 md:w-80 lg:w-96 h-20 lg:h-24">
+          <div className="relative w-48 sm:w-56 md:w-64 lg:w-80 h-16 lg:h-20">
             <Image
               src="/logo-transparent.png"
               alt="CHOOSEME Logo"
               fill
-              sizes="(max-width: 640px) 224px, (max-width: 768px) 256px, (max-width: 1024px) 320px, 384px"
+              sizes="(max-width: 640px) 192px, (max-width: 768px) 224px, (max-width: 1024px) 256px, 320px"
               className="object-contain md:object-left object-center"
               priority
             />
@@ -172,16 +177,16 @@ export default function Navbar() {
       {/* ── Center: Nav links (Hidden on mobile) ── */}
       <nav className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-8 lg:gap-12">
         <Link
+          href="/"
+          className="font-sans font-black text-base tracking-[0.15em] uppercase text-ink-900 hover:text-brand-500 transition-colors duration-200"
+        >
+          HOME
+        </Link>
+        <Link
           href="/products"
           className="font-sans font-black text-base tracking-[0.15em] uppercase text-ink-900 hover:text-brand-500 transition-colors duration-200"
         >
           SHOP
-        </Link>
-        <Link
-          href="/contact-us"
-          className="font-sans font-black text-base tracking-[0.15em] uppercase text-ink-900 hover:text-brand-500 transition-colors duration-200"
-        >
-          CONTACT
         </Link>
       </nav>
 
@@ -214,193 +219,123 @@ export default function Navbar() {
 
         </div>
 
-        {/* --- Desktop Interactive Area --- */}
-        <div className="hidden md:flex items-center relative min-h-[40px]">
-          <AnimatePresence mode="wait">
-            {!isSearchOpen ? (
-              /* --- Desktop Default State Icons --- */
-              <motion.div
-                key="default-utilities"
-                initial={{ opacity: 0, x: 10 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 10 }}
-                className="flex items-center gap-4"
+        {/* --- Desktop / Tablet Area --- */}
+        <div className="hidden md:flex items-center gap-4 relative min-h-[40px]">
+          {/* Search bar (desktop) */}
+          <div className="hidden lg:block relative w-48 xl:w-72">
+            <form onSubmit={handleSearch} className="relative">
+              <input
+                ref={desktopSearchRef}
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onFocus={() => setIsDesktopSearchFocused(true)}
+                onBlur={() => setIsDesktopSearchFocused(false)}
+                placeholder="Search products..."
+                aria-label="Search products"
+                className="w-full bg-cream border border-ink-200 rounded-full pl-5 pr-11 py-2.5 text-ink-900 placeholder:text-ink-400 focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 transition-all duration-300 text-[15px]"
+              />
+              <button
+                type="submit"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 hover:text-brand-500 transition-colors duration-200"
+                aria-label="Submit search"
               >
-                {/* Search Trigger */}
-                <button
-                  onClick={handleToggleSearch}
-                  className="flex items-center text-ink-900 hover:text-brand-500 transition-colors duration-200 group"
-                  aria-label="Open search"
-                >
-                  <Search size={24} strokeWidth={2} className="w-6 h-6" />
-                </button>
+                <Search size={20} strokeWidth={2} />
+              </button>
+            </form>
 
-                {/* Cart Icon */}
-                <Link
-                  href="/cart"
-                  className="relative w-10 h-10 flex items-center justify-center text-ink-900 hover:text-brand-500 transition-colors duration-200"
-                  aria-label="Cart"
-                >
-                  <ShoppingBag size={24} strokeWidth={2} className="w-6 h-6" />
-                  {cartCount > 0 && (
-                    <span className="absolute top-1 right-1 w-5 h-5 bg-brand-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border border-cream">
-                      {cartCount}
-                    </span>
-                  )}
-                </Link>
-
-                {/* Account Icon */}
-                <Link
-                  href="/profile"
-                  className="w-10 h-10 flex items-center justify-center text-ink-900 hover:text-brand-500 transition-colors duration-200"
-                  aria-label="Account"
-                >
-                  <User size={24} strokeWidth={2} className="w-6 h-6" />
-                </Link>
-
-                {/* Logout Icon (Desktop) */}
-                {isLoggedIn && (
-                  <button
-                    onClick={handleLogout}
-                    className="w-10 h-10 flex items-center justify-center text-ink-900 hover:text-red-500 transition-colors duration-200"
-                    aria-label="Log out"
-                  >
-                    <LogOut size={20} strokeWidth={2} className="w-5 h-5" />
-                  </button>
-                )}
-              </motion.div>
-            ) : (
-              /* --- Desktop Search Active State --- */
-              <motion.div
-                key="active-search"
-                initial={{ opacity: 0, width: 0 }}
-                animate={{ opacity: 1, width: "auto" }}
-                exit={{ opacity: 0, width: 0 }}
-                className="flex items-center gap-2 lg:gap-4"
+            {/* Live results; mousedown is cancelled so the input keeps focus and clicks register */}
+            {isDesktopSearchFocused && searchQuery.trim().length > 0 && (
+              <div
+                onMouseDown={(e) => e.preventDefault()}
+                className="absolute top-full right-0 w-80 mt-3 bg-cream border border-ink-100 rounded-2xl shadow-xl overflow-hidden z-50"
               >
-                {/* Search Input Container */}
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: "16rem" }}
-                  transition={{ duration: 0.3, ease: "easeOut" }}
-                  className="relative lg:w-[22rem]"
-                >
-                  <form onSubmit={handleSearch} className="relative">
-                    <input
-                      ref={searchInputRef}
-                      type="search"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search products..."
-                      className="w-full bg-cream border border-brand-500 rounded-full pl-5 pr-12 py-2.5 text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-4 focus:ring-brand-500/10 transition-all duration-300 text-[15px]"
-                    />
+                {liveResults.length > 0 ? (
+                  <>
+                    <ul>
+                      {liveResults.map(p => {
+                        const imgUrl = getImageUrl(p.images?.[0]);
+                        return (
+                          <li key={p._id} className="border-b border-ink-50 last:border-0">
+                            <button
+                              onClick={() => handleResultClick(p._id)}
+                              className="w-full flex items-center gap-4 px-4 py-3 hover:bg-ink-50 transition-colors text-left"
+                            >
+                              <div className="w-10 h-10 bg-ink-100 rounded-lg overflow-hidden shrink-0 flex items-center justify-center">
+                                {imgUrl ? (
+                                  <img src={imgUrl} alt={p.name} className="w-full h-full object-cover" />
+                                ) : (
+                                  <ShoppingBag size={16} className="text-ink-400" />
+                                )}
+                              </div>
+                              <div className="flex-1 min-w-0">
+                                <p className="font-bold text-sm text-ink-900 truncate">{p.name}</p>
+                                <p className="text-xs text-ink-500 truncate">{p.category}</p>
+                              </div>
+                              <span className="text-xs font-bold text-brand-500 shrink-0">₹{p.variants?.[0]?.price}</span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
                     <button
-                      type="submit"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 hover:text-brand-500 transition-colors duration-200"
-                      aria-label="Submit search"
+                      onClick={handleSearch}
+                      className="w-full text-center py-3 bg-ink-50 font-bold text-[11px] uppercase tracking-widest text-brand-600 hover:text-brand-700 hover:bg-brand-50 transition-colors border-t border-ink-100"
                     >
-                      <Search size={20} strokeWidth={2} />
+                      View all results for &quot;{searchQuery}&quot;
                     </button>
-                  </form>
-
-                  {/* Desktop Live Results Dropdown */}
-                  {searchQuery.trim().length > 0 && (
-                    <div className="absolute top-full left-0 right-0 mt-3 bg-cream border border-ink-100 rounded-2xl shadow-xl overflow-hidden z-50">
-                      {liveResults.length > 0 ? (
-                        <>
-                          <ul>
-                            {liveResults.map(p => {
-                              const imgUrl = getImageUrl(p.images?.[0]);
-                              return (
-                                <li key={p._id} className="border-b border-ink-50 last:border-0">
-                                  <button
-                                    onClick={() => handleResultClick(p._id)}
-                                    className="w-full flex items-center gap-4 px-4 py-3 hover:bg-ink-50 transition-colors text-left"
-                                  >
-                                    <div className="w-10 h-10 bg-ink-100 rounded-lg overflow-hidden shrink-0 flex items-center justify-center">
-                                      {imgUrl ? (
-                                        <img src={imgUrl} alt={p.name} className="w-full h-full object-cover" />
-                                      ) : (
-                                        <ShoppingBag size={16} className="text-ink-400" />
-                                      )}
-                                    </div>
-                                    <div className="flex-1 min-w-0">
-                                      <p className="font-bold text-sm text-ink-900 truncate">{p.name}</p>
-                                      <p className="text-xs text-ink-500 truncate">{p.category}</p>
-                                    </div>
-                                    <span className="text-xs font-bold text-brand-500 shrink-0">₹{p.variants?.[0]?.price}</span>
-                                  </button>
-                                </li>
-                              );
-                            })}
-                          </ul>
-                          <button
-                            onClick={handleSearch}
-                            className="w-full text-center py-3 bg-ink-50 font-bold text-[11px] uppercase tracking-widest text-brand-600 hover:text-brand-700 hover:bg-brand-50 transition-colors border-t border-ink-100"
-                          >
-                            View all results for &quot;{searchQuery}&quot;
-                          </button>
-                        </>
-                      ) : (
-                        <div className="px-4 py-5 text-center text-sm text-ink-400 font-medium">
-                          No products found for &quot;{searchQuery}&quot;
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </motion.div>
-
-                {/* Close Button */}
-                <motion.button
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.1 }}
-                  onClick={() => setIsSearchOpen(false)}
-                  className="w-8 h-8 flex items-center justify-center text-ink-900 hover:text-brand-500 transition-colors duration-200"
-                  aria-label="Close search"
-                >
-                  <X size={24} strokeWidth={2} />
-                </motion.button>
-
-
-
-                {/* Cart Icon */}
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.15 }}
-                >
-                  <Link
-                    href="/cart"
-                    className="relative w-10 h-10 flex items-center justify-center text-ink-900 hover:text-brand-500 transition-colors duration-200"
-                    aria-label="Cart"
-                  >
-                    <ShoppingBag size={24} strokeWidth={2} className="w-6 h-6" />
-                    {cartCount > 0 && (
-                      <span className="absolute top-1 right-1 w-5 h-5 bg-brand-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border border-cream">
-                        {cartCount}
-                      </span>
-                    )}
-                  </Link>
-                </motion.div>
-
-                {/* Profile Icon */}
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.2 }}
-                >
-                  <Link
-                    href="/profile"
-                    className="w-10 h-10 flex items-center justify-center text-ink-900 hover:text-brand-500 transition-colors duration-200"
-                    aria-label="Account"
-                  >
-                    <User size={24} strokeWidth={2} className="w-6 h-6" />
-                  </Link>
-                </motion.div>
-              </motion.div>
+                  </>
+                ) : (
+                  <div className="px-4 py-5 text-center text-sm text-ink-400 font-medium">
+                    No products found for &quot;{searchQuery}&quot;
+                  </div>
+                )}
+              </div>
             )}
-          </AnimatePresence>
+          </div>
+
+          {/* Search toggle (tablet only, opens the drop-down search) */}
+          <button
+            onClick={handleToggleSearch}
+            className="lg:hidden flex items-center text-ink-900 hover:text-brand-500 transition-colors duration-200"
+            aria-label="Toggle search"
+          >
+            {isSearchOpen ? <X size={24} strokeWidth={2} /> : <Search size={24} strokeWidth={2} />}
+          </button>
+
+          {/* Cart Icon */}
+          <Link
+            href="/cart"
+            className="relative w-10 h-10 flex items-center justify-center text-ink-900 hover:text-brand-500 transition-colors duration-200"
+            aria-label="Cart"
+          >
+            <ShoppingBag size={24} strokeWidth={2} className="w-6 h-6" />
+            {cartCount > 0 && (
+              <span className="absolute top-1 right-1 w-5 h-5 bg-brand-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border border-cream">
+                {cartCount}
+              </span>
+            )}
+          </Link>
+
+          {/* Account Icon */}
+          <Link
+            href="/profile"
+            className="w-10 h-10 flex items-center justify-center text-ink-900 hover:text-brand-500 transition-colors duration-200"
+            aria-label="Account"
+          >
+            <User size={24} strokeWidth={2} className="w-6 h-6" />
+          </Link>
+
+          {/* Logout Icon */}
+          {isLoggedIn && (
+            <button
+              onClick={handleLogout}
+              className="w-10 h-10 flex items-center justify-center text-ink-900 hover:text-red-500 transition-colors duration-200"
+              aria-label="Log out"
+            >
+              <LogOut size={20} strokeWidth={2} className="w-5 h-5" />
+            </button>
+          )}
         </div>
       </div>
 
@@ -411,7 +346,7 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="absolute top-24 left-0 right-0 bg-cream border-b border-ink-200 px-6 py-4 md:hidden shadow-lg z-40"
+            className="absolute top-24 left-0 right-0 bg-cream border-b border-ink-200 px-6 py-4 lg:hidden shadow-lg z-40"
           >
             <form onSubmit={handleSearch} className="flex items-center gap-3">
               <div className="relative flex-1">
@@ -500,18 +435,18 @@ export default function Navbar() {
           >
             <nav className="flex flex-col px-6 py-4 gap-2">
               <Link
-                href="/products"
+                href="/"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="font-sans font-bold text-base tracking-[0.15em] uppercase text-ink-900 hover:text-brand-500 transition-colors py-3 border-b border-ink-100"
               >
-                SHOP
+                HOME
               </Link>
               <Link
-                href="/contact-us"
+                href="/products"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="font-sans font-bold text-base tracking-[0.15em] uppercase text-ink-900 hover:text-brand-500 transition-colors py-3"
               >
-                CONTACT
+                SHOP
               </Link>
             </nav>
           </motion.div>

@@ -207,11 +207,11 @@ export default function CategorySection() {
               ) : (
                 <div className="absolute inset-0 bg-white" />
               )}
-              <div className="absolute inset-0 bg-black/10 group-hover:bg-brand-900/30 transition-colors duration-500 motion-reduce:transition-none" />
+              <div className="absolute inset-0 bg-black/30 group-hover:bg-brand-900/40 transition-colors duration-500 motion-reduce:transition-none" />
 
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="relative overflow-hidden py-2">
-                  <h3 className="font-serif font-normal text-3xl md:text-4xl lg:text-5xl text-white tracking-wide">
+                  <h3 className="font-serif font-normal text-3xl md:text-4xl lg:text-5xl text-white tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
                     {category.label}
                   </h3>
                   <span className="absolute bottom-0 left-1/2 w-0 h-[1px] bg-cream transition-all duration-500 ease-out group-hover:w-full group-hover:left-0" />
