@@ -7,7 +7,7 @@ import axios from "axios";
 import { useParams, useRouter } from "next/navigation";
 import {
   ShoppingBag, ChevronRight,
-  Shield, Truck, RotateCcw, Plus, Minus, Check,
+  Plus, Minus, Check,
 } from "lucide-react";
 import { useCart } from "../../../context/CartContext";
 
@@ -32,12 +32,6 @@ interface Product {
 
 // Data will be fetched dynamically from backend
 
-const TRUST_BADGES = [
-  { Icon: Truck, label: "Free Delivery", sub: "On orders above ₹499" },
-  { Icon: RotateCcw, label: "Easy Returns", sub: "7-day return policy" },
-  { Icon: Shield, label: "100% Authentic", sub: "Genuine products only" },
-];
-
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
@@ -54,11 +48,9 @@ export default function ProductDetailPage() {
   const [selectedSize, setSelectedSize] = useState(0);
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
-  const [activeTab, setActiveTab] = useState<"benefits" | "ingredients" | "how-to">("benefits");
   const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
-  const [isIngredientsExpanded, setIsIngredientsExpanded] = useState(false);
   const [showAllThumbs, setShowAllThumbs] = useState(false);
-  const { addToCart } = useCart();
+  const { addToCart, savePendingItem } = useCart();
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -120,13 +112,7 @@ export default function ProductDetailPage() {
   const handleAddToCart = () => {
     if (!product) return;
 
-    const savedUser = localStorage.getItem("chooseme_user");
-    if (!savedUser) {
-      router.push("/sign-in");
-      return;
-    }
-
-    addToCart({
+    const item = {
       id: product.id,
       name: product.name,
       image: product.images[0],
@@ -134,7 +120,15 @@ export default function ProductDetailPage() {
       currency: product.currency,
       size: product.sizes?.[selectedSize],
       quantity: qty,
-    });
+    };
+    const savedUser = localStorage.getItem("chooseme_user");
+    if (!savedUser) {
+      savePendingItem(item);
+      router.push("/sign-in");
+      return;
+    }
+
+    addToCart(item);
     setAdded(true);
     setTimeout(() => setAdded(false), 2500);
   };
@@ -351,79 +345,7 @@ export default function ProductDetailPage() {
                 )}
               </button>
             </div>
-
-            {/* Trust badges */}
-            <div className="grid grid-cols-3 gap-3 p-5 bg-ink-50 rounded-2xl border border-ink-100">
-              {TRUST_BADGES.map(({ Icon, label, sub }) => (
-                <div key={label} className="flex flex-col items-center text-center gap-1.5">
-                  <div className="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center">
-                    <Icon size={16} className="text-white" />
-                  </div>
-                  <p className="font-sans font-bold text-xs text-ink-900 leading-tight">{label}</p>
-                  <p className="font-sans text-[10px] text-ink-400 leading-tight">{sub}</p>
-                </div>
-              ))}
-            </div>
           </div>
-        </div>
-      </section>
-
-      {/* ── Info Tabs ── */}
-      <section className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-12 md:py-16">
-        {/* Tab Bar */}
-        <div className="flex border-b border-ink-200 mb-8 gap-8">
-          {([
-            { key: "benefits", label: "Benefits" },
-            { key: "ingredients", label: "Ingredients" },
-            { key: "how-to", label: "How to Use" },
-          ] as const).map(({ key, label }) => (
-            <button
-              key={key}
-              onClick={() => setActiveTab(key)}
-              className={`pb-4 font-sans font-bold text-sm uppercase tracking-[0.12em] border-b-2 transition-all duration-200 focus:outline-none ${activeTab === key
-                ? "border-ink-900 text-ink-900"
-                : "border-transparent text-ink-400 hover:text-ink-700"
-                }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-
-        {/* Tab Content */}
-        <div className="max-w-2xl">
-          {activeTab === "benefits" && (
-            <ul className="space-y-3">
-              {product.benefits.map((b) => (
-                <li key={b} className="flex items-start gap-3">
-                  <div className="mt-0.5 w-5 h-5 rounded-full bg-brand-100 flex items-center justify-center flex-shrink-0">
-                    <Check size={11} className="text-brand-600" strokeWidth={3} />
-                  </div>
-                  <span className="font-sans text-base text-ink-700">{b}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-          {activeTab === "ingredients" && (
-            <div>
-              <p className={`font-sans text-base text-ink-600 leading-relaxed whitespace-pre-wrap transition-all duration-300 ${!isIngredientsExpanded ? 'line-clamp-4' : ''}`}>
-                {product.ingredients}
-              </p>
-              {product.ingredients && product.ingredients.length > 200 && (
-                <button
-                  onClick={() => setIsIngredientsExpanded(!isIngredientsExpanded)}
-                  className="text-brand-600 font-semibold text-sm mt-2 hover:text-brand-800 transition-colors inline-block"
-                >
-                  {isIngredientsExpanded ? 'Read Less' : 'Read More'}
-                </button>
-              )}
-            </div>
-          )}
-          {activeTab === "how-to" && (
-            <p className="font-sans text-base text-ink-600 leading-relaxed">
-              {product.howToUse}
-            </p>
-          )}
         </div>
       </section>
 

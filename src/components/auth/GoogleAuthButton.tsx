@@ -4,6 +4,7 @@ import { useState } from "react";
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import { useToast } from "../../context/ToastContext";
+import { useCart } from "../../context/CartContext";
 
 interface GoogleAuthButtonProps {
   mode?: "signin" | "register";
@@ -20,6 +21,7 @@ function GoogleAuthButtonConfigured({ mode = "signin" }: GoogleAuthButtonProps) 
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
   const { showToast } = useToast();
+  const { syncCartAfterSignIn } = useCart();
 
   // Dynamically import useGoogleLogin only when configured
   const { useGoogleLogin } = require("@react-oauth/google");
@@ -60,7 +62,8 @@ function GoogleAuthButtonConfigured({ mode = "signin" }: GoogleAuthButtonProps) 
               : "Account created with Google successfully!",
             "success"
           );
-          router.push("/");
+          const addedPendingItem = await syncCartAfterSignIn();
+          router.push(addedPendingItem ? "/cart" : "/");
         }
       } catch (err: any) {
         console.error("Google auth error:", err);

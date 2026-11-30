@@ -42,25 +42,27 @@ const PRICE_MAX = 1200;
 function ProductCard({ product, index }: { product: Product; index: number }) {
   const [imgIdx, setImgIdx] = useState(0);
   const [isAdded, setIsAdded] = useState(false);
-  const { addToCart } = useCart();
+  const { addToCart, savePendingItem } = useCart();
 
   const router = useRouter();
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
-    const savedUser = localStorage.getItem("chooseme_user");
-    if (!savedUser) {
-      router.push("/sign-in");
-      return;
-    }
-    addToCart({
+    const item = {
       id: product.id,
       name: product.name,
       image: product.images[0],
       price: product.currentPrice,
       currency: product.currency,
       quantity: 1,
-    });
+    };
+    const savedUser = localStorage.getItem("chooseme_user");
+    if (!savedUser) {
+      savePendingItem(item);
+      router.push("/sign-in");
+      return;
+    }
+    addToCart(item);
     setIsAdded(true);
     setTimeout(() => setIsAdded(false), 2000);
   };

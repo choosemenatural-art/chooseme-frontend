@@ -20,7 +20,14 @@ interface CartContextType {
   removeItem: (id: string) => void;
   clearCart: () => void;
   cartCount: number;
+  /** Remember an item a signed-out shopper tried to add, so it can be added after sign-in. */
+  savePendingItem: (item: CartItem) => void;
+  /** Call right after sign-in: loads the account cart and adds any pending item. Returns true if an item was added. */
+  syncCartAfterSignIn: () => Promise<boolean>;
 }
+
+const PENDING_KEY = "chooseme_pending_cart_item";
+const PENDING_MAX_AGE_MS = 30 * 60 * 1000; // ignore items older than 30 minutes
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
@@ -43,8 +50,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     return null;
   };
 
-  useEffect(() => {
-    const initCart = async () => {
+  const loadCart = async () => {
       const token = getToken();
       if (token) {
         try {
@@ -79,8 +85,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         if (localCart) setCartItems(JSON.parse(localCart));
       }
       setIsLoaded(true);
-    };
-    initCart();
+  };
+
+  useEffect(() => {
+    loadCart();
   }, []);
 
   const addToCart = async (item: CartItem) => {
@@ -174,10 +182,29 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const savePendingItem = (item: CartItem) => {
+    localStorage.setItem(PENDING_KEY, JSON.stringify({ item, savedAt: Date.now() }));
+  };
+
+  const syncCartAfterSignIn = async () => {
+    await loadCart();
+    const raw = localStorage.getItem(PENDING_KEY);
+    localStorage.removeItem(PENDING_KEY);
+    if (!raw) return false;
+    try {
+      const { item, savedAt } = JSON.parse(raw);
+      if (!item || Date.now() - savedAt > PENDING_MAX_AGE_MS) return false;
+      await addToCart(item);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
   const cartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
-    <CartContext.Provider value={{ cartItems, addToCart, updateQuantity, removeItem, clearCart, cartCount }}>
+    <CartContext.Provider value={{ cartItems, addToCart, updateQuantity, removeItem, clearCart, cartCount, savePendingItem, syncCartAfterSignIn }}>
       {children}
     </CartContext.Provider>
   );
