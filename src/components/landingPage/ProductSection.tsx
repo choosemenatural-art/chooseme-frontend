@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import axios from "axios";
-import { Star, StarHalf } from "lucide-react";
 import { useCart } from "../../context/CartContext";
 
 interface Product {
@@ -22,17 +21,6 @@ interface Product {
 
 const DEFAULT_PRODUCTS: Product[] = [];
 
-const renderStars = (rating: number) => {
-  return Array.from({ length: 5 }, (_, i) => {
-    if (i < Math.floor(rating)) {
-      return <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />;
-    }
-    if (i === Math.floor(rating) && rating % 1 !== 0) {
-      return <StarHalf key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />;
-    }
-    return <Star key={i} className="w-4 h-4 fill-ink-200 text-ink-200" />;
-  });
-};
 
 function ProductCard({ product, isVisible, index }: { product: Product; isVisible: boolean; index: number }) {
   const [isAdded, setIsAdded] = useState(false);
@@ -67,7 +55,7 @@ function ProductCard({ product, isVisible, index }: { product: Product; isVisibl
     >
       <Link href={`/products/${product.id}`} className="flex flex-col flex-grow outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 rounded-2xl overflow-hidden">
         {/* Image Area */}
-        <div className="relative overflow-hidden aspect-[3/4] bg-ink-50 flex-shrink-0">
+        <div className="relative overflow-hidden aspect-square bg-ink-50 flex-shrink-0">
           {product.images.slice(0, 2).map((img, i) => {
             const hasMultipleImages = product.images.length > 1;
             return (
@@ -91,21 +79,13 @@ function ProductCard({ product, isVisible, index }: { product: Product; isVisibl
 
         {/* Content Area */}
         <div className="px-4 pt-4 pb-3 flex flex-col flex-grow">
-          <div className="flex items-center justify-center gap-0.5 mb-2" aria-label={`${product.rating} out of 5 stars`}>
-            {renderStars(product.rating)}
-            <span className="text-sm font-medium text-ink-400 ml-1">({product.reviewCount})</span>
-          </div>
-
           <h3 className="font-sans font-bold text-sm md:text-lg text-ink-900 leading-tight text-center mb-2 md:mb-3 line-clamp-2">
             {product.name}
           </h3>
 
-          <div className="flex items-center justify-center gap-1.5 md:gap-2 mb-2" aria-label={`Sale price ${product.currentPrice}, original price ${product.originalPrice}`}>
+          <div className="flex items-center justify-center gap-1.5 md:gap-2 mb-2">
             <span className="font-sans font-bold text-lg md:text-2xl text-ink-900">
               {product.currency}{product.currentPrice}
-            </span>
-            <span className="font-sans font-normal text-xs md:text-sm text-ink-400 line-through">
-              {product.currency}{product.originalPrice}
             </span>
           </div>
 

@@ -6,7 +6,7 @@ import Link from "next/link";
 import axios from "axios";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useCart } from "../../context/CartContext";
-import { Star, StarHalf, SlidersHorizontal, X, ChevronLeft } from "lucide-react";
+import { SlidersHorizontal, X, ChevronLeft } from "lucide-react";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -36,16 +36,6 @@ const HISTOGRAM = [
 ];
 const PRICE_MAX = 1200;
 
-// ─── Helpers ─────────────────────────────────────────────────────────────────
-
-const renderStars = (rating: number) =>
-  Array.from({ length: 5 }, (_, i) => {
-    if (i < Math.floor(rating))
-      return <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />;
-    if (i === Math.floor(rating) && rating % 1 !== 0)
-      return <StarHalf key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />;
-    return <Star key={i} className="w-4 h-4 fill-ink-200 text-ink-200" />;
-  });
 
 // ─── Product Card ─────────────────────────────────────────────────────────────
 
@@ -91,7 +81,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
     >
       <Link href={`/products/${product.id}`} className="flex flex-col flex-grow focus:outline-none focus:ring-2 focus:ring-brand-500">
         {/* Image */}
-        <div className="relative aspect-[3/4] overflow-hidden bg-ink-50">
+        <div className="relative aspect-square overflow-hidden bg-ink-50">
           {product.images.map((src, i) => (
             <Image
               key={i}
@@ -112,16 +102,11 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
 
         {/* Content */}
         <div className="px-4 pt-4 pb-3 flex flex-col flex-grow text-center">
-          <div className="flex justify-center gap-0.5 mb-2" aria-label={`${product.rating} out of 5 stars`}>
-            {renderStars(product.rating)}
-            <span className="text-sm text-ink-400 ml-1">({product.reviewCount})</span>
-          </div>
           <h3 className="font-sans font-bold text-sm md:text-base text-ink-900 leading-tight mb-2 md:mb-3 line-clamp-2">
             {product.name}
           </h3>
           <div className="flex items-center justify-center gap-1.5 md:gap-2 mb-2">
             <span className="font-bold text-lg md:text-xl text-ink-900">{product.currency}{product.currentPrice}</span>
-            <span className="text-xs md:text-sm line-through text-ink-400">{product.currency}{product.originalPrice}</span>
           </div>
           <p className="text-xs text-ink-500 line-clamp-1 mb-2">{product.benefit}</p>
         </div>
@@ -551,17 +536,6 @@ function ProductsContent() {
             <ChevronLeft size={16} />
             Back to Home
           </Link>
-
-          {/* Collection Banner */}
-          <div className="relative w-full aspect-[16/9] md:aspect-[21/9] lg:aspect-[24/9] rounded-2xl overflow-hidden mb-8 bg-brand-50/50">
-            <Image
-              src="/images/shop-banner.png"
-              alt="CHOOSEME Handcrafted Soap Collection"
-              fill
-              priority
-              className="object-cover object-center"
-            />
-          </div>
 
           {/* Results Bar + Mobile Filter Toggle */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between bg-cream border border-ink-100 rounded-xl px-5 py-4 mb-6 gap-4">

@@ -6,7 +6,7 @@ import Link from "next/link";
 import axios from "axios";
 import { useParams, useRouter } from "next/navigation";
 import {
-  Star, StarHalf, ShoppingBag, ChevronRight,
+  ShoppingBag, ChevronRight,
   Shield, Truck, RotateCcw, Plus, Minus, Check,
 } from "lucide-react";
 import { useCart } from "../../../context/CartContext";
@@ -38,16 +38,6 @@ const TRUST_BADGES = [
   { Icon: Shield, label: "100% Authentic", sub: "Genuine products only" },
 ];
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
-const renderStars = (rating: number) =>
-  Array.from({ length: 5 }, (_, i) => {
-    if (i < Math.floor(rating))
-      return <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />;
-    if (i === Math.floor(rating) && rating % 1 !== 0)
-      return <StarHalf key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />;
-    return <Star key={i} className="w-4 h-4 fill-ink-200 text-ink-200" />;
-  });
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
@@ -179,7 +169,6 @@ export default function ProductDetailPage() {
     );
   }
 
-  const discount = Math.round((1 - product.currentPrice / product.originalPrice) * 100);
 
   return (
     <div className="min-h-screen bg-cream pt-30">
@@ -216,12 +205,6 @@ export default function ProductDetailPage() {
                     }`}
                 />
               ))}
-              {/* Deal Badge */}
-              {discount > 0 && (
-                <div className="absolute top-4 left-4 bg-brand-600 text-white text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full">
-                  {discount}% OFF
-                </div>
-              )}
             </div>
 
             {/* Thumbnails */}
@@ -285,17 +268,6 @@ export default function ProductDetailPage() {
               )}
             </div>
 
-            {/* Rating */}
-            <div className="flex items-center gap-2 mb-6">
-              <div className="flex items-center gap-0.5" aria-label={`${product.rating} out of 5 stars`}>
-                {renderStars(product.rating)}
-              </div>
-              <span className="text-sm font-semibold text-ink-700">{product.rating.toFixed(1)}</span>
-              {product.reviewCount > 0 && (
-                <span className="text-sm text-ink-400">({product.reviewCount} reviews)</span>
-              )}
-            </div>
-
             {/* Divider */}
             <div className="h-px bg-ink-100 mb-6" />
 
@@ -304,17 +276,8 @@ export default function ProductDetailPage() {
               <span className="font-sans font-bold text-4xl text-ink-900">
                 {product.currency}{product.currentPrice}
               </span>
-              <span className="font-sans text-lg text-ink-400 line-through mb-0.5">
-                {product.currency}{product.originalPrice}
-              </span>
             </div>
-            {product.originalPrice > product.currentPrice ? (
-              <p className="font-bold text-xs uppercase tracking-wider text-brand-600 mb-6">
-                You save {product.currency}{product.originalPrice - product.currentPrice}
-              </p>
-            ) : (
-              <div className="mb-6" />
-            )}
+            <div className="mb-6" />
 
             {/* Size Selector */}
             {product.sizes.length > 1 && (
