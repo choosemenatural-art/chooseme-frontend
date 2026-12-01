@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import axios from "axios";
+import { CATEGORIES_PATH, PRODUCTS_PATH, cachedGet, peekCached } from "../../../lib/api";
 import { useParams, useRouter } from "next/navigation";
 import {
   ShoppingBag, ChevronRight,
@@ -53,29 +53,15 @@ export default function ProductDetailPage() {
   const { addToCart, savePendingItem } = useCart();
 
   useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        setLoading(true);
-        const baseUrl = process.env.NEXT_PUBLIC_API_URL
-          ? process.env.NEXT_PUBLIC_API_URL.replace('/api', '')
-          : 'http://localhost:5000';
-
-        const [prodRes, catRes] = await Promise.all([
-          axios.get(`${baseUrl}/api/v1/products`),
-          axios.get(`${baseUrl}/api/v1/categories`)
-        ]);
-
-        const prodJson = prodRes.data;
-        const catJson = catRes.data;
-
+    const apply = (prodJson: any, catJson: any) => {
         let activeCatNames: string[] = [];
-        if (catJson.success && catJson.data) {
+        if (catJson?.success && catJson.data) {
           activeCatNames = catJson.data
             .filter((c: any) => c.status === 'ACTIVE')
             .map((c: any) => c.name.toLowerCase());
         }
 
-        if (prodJson.success && prodJson.data) {
+        if (prodJson?.success && prodJson.data) {
           const activeProducts = prodJson.data.filter((p: any) =>
             activeCatNames.includes((p.category || "").toLowerCase())
           );
@@ -100,13 +86,25 @@ export default function ProductDetailPage() {
           const found = mapped.find((p: any) => p.id === id) || null;
           setProduct(found);
         }
-      } catch (error) {
-        console.error("Failed to fetch product:", error);
-      } finally {
-        setLoading(false);
-      }
     };
-    if (id) fetchProducts();
+    if (!id) return;
+
+    // Render instantly from the session cache when available, then refresh.
+    const cachedProds = peekCached(PRODUCTS_PATH);
+    const cachedCats = peekCached(CATEGORIES_PATH);
+    if (cachedProds && cachedCats) {
+      apply(cachedProds, cachedCats);
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
+
+    Promise.all([cachedGet(PRODUCTS_PATH), cachedGet(CATEGORIES_PATH)])
+      .then(([prodJson, catJson]) => {
+        if (prodJson !== cachedProds || catJson !== cachedCats) apply(prodJson, catJson);
+      })
+      .catch((error) => console.error("Failed to fetch product:", error))
+      .finally(() => setLoading(false));
   }, [id]);
 
   const handleAddToCart = () => {
@@ -350,7 +348,7 @@ export default function ProductDetailPage() {
       </section>
 
       {/* ── Related Products ── */}
-      <section className="bg-ink-50 py-16 md:py-20">
+      <section className="bg-cream py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
           <div className="flex items-center justify-between mb-10">
             <h2 className="font-sans font-black text-2xl md:text-3xl uppercase tracking-[0.12em] text-ink-900">

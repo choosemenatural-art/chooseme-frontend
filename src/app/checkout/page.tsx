@@ -266,7 +266,7 @@ export default function CheckoutPage() {
 
   if (isVerifyingPayment) {
     return (
-      <div className="min-h-screen bg-ink-50 flex flex-col items-center justify-center">
+      <div className="min-h-screen bg-cream flex flex-col items-center justify-center">
         <div className="w-16 h-16 border-4 border-ink-200 border-t-brand-900 rounded-full animate-spin mb-6"></div>
         <h2 className="font-sans font-bold text-2xl text-ink-900 mb-2">Verifying Payment</h2>
         <p className="text-ink-500">Please wait while we confirm your order. Do not close this window.</p>
@@ -275,7 +275,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-ink-50 pt-24 pb-16">
+    <div className="min-h-screen bg-cream pt-24 pb-16">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 pt-8">
 
         {/* Main Title */}

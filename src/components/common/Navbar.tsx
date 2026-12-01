@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import axios from "axios";
+import { PRODUCTS_PATH, loadCached } from "../../lib/api";
 import { Search, User, ShoppingBag, X, Menu, LogOut } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -28,18 +28,13 @@ export default function Navbar() {
   // Fetch products when search opens
   useEffect(() => {
     if (wantsProducts && allProducts.length === 0) {
-      const fetchProducts = async () => {
-        try {
-          const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
-          const res = await axios.get(`${BASE_URL}/v1/products`);
-          if (res.data.success && res.data.data) {
-            setAllProducts(res.data.data);
-          }
-        } catch (err) {
-          console.error("Failed to fetch products for search ", err);
+      loadCached(PRODUCTS_PATH, (data: any) => {
+        if (data?.success && data.data) {
+          setAllProducts(data.data);
         }
-      };
-      fetchProducts();
+      }).catch((err) => {
+        console.error("Failed to fetch products for search ", err);
+      });
     }
   }, [wantsProducts, allProducts.length]);
 

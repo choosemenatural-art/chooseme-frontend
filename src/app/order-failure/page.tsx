@@ -3,7 +3,7 @@ import { XCircle } from 'lucide-react';
 
 export default function OrderFailurePage() {
   return (
-    <div className="min-h-screen bg-ink-50 pt-24 pb-16 flex items-center justify-center">
+    <div className="min-h-screen bg-cream pt-24 pb-16 flex items-center justify-center">
       <div className="max-w-md w-full mx-auto p-8 bg-cream rounded-[2rem] shadow-sm border border-ink-100 text-center animate-in fade-in zoom-in duration-500">
         <div className="w-24 h-24 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-6">
           <XCircle size={48} className="text-red-500" strokeWidth={2.5} />

@@ -5,7 +5,12 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import axios from "axios";
+import { API_BASE, BANNERS_PATH, loadCached } from "../../lib/api";
+
+// Show the branded preloader at most once per browser session.
+const PRELOADER_KEY = "chooseme_preloader_seen";
+const PRELOADER_MAX_MS = 1200;
+let preloaderSeen = false;
 
 interface IBanner {
   _id: string;
@@ -30,7 +35,8 @@ export default function HeroSection() {
   const [allSlides, setAllSlides] = useState<ISlide[]>([]);
   const [isMobile, setIsMobile] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
+  // Client-side navigations back to "/" skip the preloader entirely.
+  const [isLoading, setIsLoading] = useState(() => !preloaderSeen);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
 
@@ -49,45 +55,53 @@ export default function HeroSection() {
   }, []);
 
   useEffect(() => {
-    const fetchBanners = async () => {
-      try {
-        const baseUrl = process.env.NEXT_PUBLIC_API_URL
-          ? process.env.NEXT_PUBLIC_API_URL.replace("/api", "")
-          : "http://localhost:5000";
-        const res = await axios.get(`${baseUrl}/api/v1/banners`);
-        if (res.data.success && res.data.data && res.data.data.length > 0) {
-          const activeBanners: IBanner[] = res.data.data.filter(
-            (b: IBanner) => b.status === "ACTIVE"
-          );
-          if (activeBanners.length > 0) {
-            const mapped = activeBanners.map((b) => ({
-              id: b._id,
-              image: b.image.startsWith("/")
-                ? `${baseUrl}${b.image}`
-                : b.image,
-              mobileImage: b.mobileImage
-                ? (b.mobileImage.startsWith("/") ? `${baseUrl}${b.mobileImage}` : b.mobileImage)
-                : null,
-              alt: b.title || "Banner",
-              headline: b.title || "",
-              subheadline: b.description || "",
-            }));
-            setAllSlides(mapped);
-          }
+    const baseUrl = API_BASE;
+    loadCached(BANNERS_PATH, (data: any) => {
+      if (data?.success && data.data && data.data.length > 0) {
+        const activeBanners: IBanner[] = data.data.filter(
+          (b: IBanner) => b.status === "ACTIVE"
+        );
+        if (activeBanners.length > 0) {
+          const mapped = activeBanners.map((b) => ({
+            id: b._id,
+            image: b.image.startsWith("/")
+              ? `${baseUrl}${b.image}`
+              : b.image,
+            mobileImage: b.mobileImage
+              ? (b.mobileImage.startsWith("/") ? `${baseUrl}${b.mobileImage}` : b.mobileImage)
+              : null,
+            alt: b.title || "Banner",
+            headline: b.title || "",
+            subheadline: b.description || "",
+          }));
+          setAllSlides(mapped);
         }
-      } catch (err) {
-        console.error("Failed to fetch banners", err);
-        // Keep default slides on error
       }
-    };
-    fetchBanners();
+    }).catch((err) => {
+      console.error("Failed to fetch banners", err);
+    });
   }, []);
 
-  // Preloader timer
+  // Preloader: skipped on repeat views in this session; otherwise hidden as soon
+  // as the first banner image loads, or after PRELOADER_MAX_MS at the latest.
+  const hidePreloader = () => {
+    preloaderSeen = true;
+    try {
+      sessionStorage.setItem(PRELOADER_KEY, "1");
+    } catch {}
+    setIsLoading(false);
+  };
+
   useEffect(() => {
-    const timer = setTimeout(() => {
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(PRELOADER_KEY) === "1";
+    } catch {}
+    if (seen) {
       setIsLoading(false);
-    }, 2000);
+      return;
+    }
+    const timer = setTimeout(hidePreloader, PRELOADER_MAX_MS);
     return () => clearTimeout(timer);
   }, []);
 
@@ -150,7 +164,7 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative w-full h-[80vh] md:h-screen overflow-hidden bg-white touch-pan-y"
+      className="relative w-full h-[80vh] md:h-screen overflow-hidden bg-cream touch-pan-y"
       aria-label="Hero section"
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
@@ -173,7 +187,7 @@ export default function HeroSection() {
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: "100%" }}
-                transition={{ duration: 2, ease: "easeInOut" }}
+                transition={{ duration: PRELOADER_MAX_MS / 1000, ease: "easeInOut" }}
                 className="h-full bg-brand-400"
               />
             </div>
@@ -205,10 +219,10 @@ export default function HeroSection() {
                     src={slide.image}
                     alt={slide.alt}
                     fill
-                    priority={index === 0 || index === 1}
+                    priority={index === 0}
                     sizes="100vw"
-                    loading={index === 0 || index === 1 ? undefined : "lazy"}
                     className="object-cover"
+                    onLoad={index === 0 && isLoading ? hidePreloader : undefined}
                     unoptimized={slide.image.startsWith("http://localhost")}
                   />
                 </div>
@@ -217,10 +231,10 @@ export default function HeroSection() {
                     src={slide.mobileImage || slide.image}
                     alt={slide.alt}
                     fill
-                    priority={index === 0 || index === 1}
+                    priority={index === 0}
                     sizes="100vw"
-                    loading={index === 0 || index === 1 ? undefined : "lazy"}
                     className="object-cover object-center"
+                    onLoad={index === 0 && isLoading ? hidePreloader : undefined}
                     unoptimized={(slide.mobileImage || slide.image).startsWith("http://localhost")}
                   />
                 </div>

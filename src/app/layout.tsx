@@ -21,19 +21,30 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "CHOOSEME | Handcrafted Soaps",
-  description: "Handcrafted premium soaps for your daily bathing ritual.",
+  title: "CHOOSEME | Natural Personal Care",
+  description: "Natural, premium personal care for your everyday self-care ritual.",
 };
 
 import { CartProvider } from "../context/CartContext";
 import { ToastProvider } from "../context/ToastContext";
 import GoogleOAuthWrapper from "../components/auth/GoogleOAuthWrapper";
 
+import { preconnect } from "react-dom";
+import { API_BASE } from "../lib/api";
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Open the connection to the API early so the first data requests start
+  // without paying DNS + TLS setup after the page has hydrated.
+  try {
+    preconnect(new URL(API_BASE).origin, { crossOrigin: "anonymous" });
+  } catch {
+    // Malformed NEXT_PUBLIC_API_URL: skip the hint.
+  }
+
   return (
     <html
       lang="en"

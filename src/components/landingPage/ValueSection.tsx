@@ -38,7 +38,7 @@ export default function ValueSection() {
           >
             <Image
               src="/images/value-image.png"
-              alt="CHOOSEME soap bar on geometric platform"
+              alt="CHOOSEME product on geometric platform"
               fill
               priority
               className=" object-fill transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:transform-none"
@@ -75,7 +75,7 @@ export default function ValueSection() {
                 }`}
               style={{ transitionDelay: "500ms" }}
             >
-              At CHOOSEME, we don&apos;t just create products. We create soaps that turn your everyday bath into a ritual.
+              At CHOOSEME, we don&apos;t just create products. We create care that turns your everyday routine into a ritual.
             </p>
 
             {/* Feature Grid */}
@@ -102,7 +102,7 @@ export default function ValueSection() {
                 style={{ transitionDelay: "700ms" }}
               >
                 <h3 className="font-sans font-bold text-sm md:text-base tracking-[0.15em] uppercase text-white mb-3">
-                  SKIN-FRIENDLY SOAPS
+                  SKIN-FRIENDLY CARE
                 </h3>
                 <p className="font-sans font-normal text-xs md:text-sm tracking-wide uppercase text-ink-500 leading-relaxed">
                   GENTLE, EFFECTIVE, AND SUITED FOR DAILY USE — ESPECIALLY FOR INDIAN CONDITIONS.

@@ -18,7 +18,7 @@ export default function SignInPage() {
           </p>
 
           <h1 className="font-serif font-normal text-4xl md:text-5xl lg:text-6xl text-brand-900 leading-tight mb-6">
-            Welcome back to your everyday soap ritual.
+            Welcome back to your everyday self-care ritual.
           </h1>
 
           <p className="font-sans text-ink-600 text-base leading-relaxed mb-12 max-w-sm">

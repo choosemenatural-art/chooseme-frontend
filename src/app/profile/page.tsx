@@ -293,7 +293,7 @@ export default function ProfilePage() {
     : "U";
 
   return (
-    <div className="min-h-screen bg-ink-50 pt-20 flex justify-center">
+    <div className="min-h-screen bg-cream pt-20 flex justify-center">
       <div className="max-w-[1200px] w-full flex flex-col md:flex-row bg-cream min-h-[calc(100vh-5rem)]">
 
         {/* ── Sidebar ── */}
@@ -372,7 +372,7 @@ export default function ProfilePage() {
         </aside>
 
         {/* ── Main Content ── */}
-        <main className="flex-1 p-8 md:p-12 lg:p-16 bg-ink-50">
+        <main className="flex-1 p-8 md:p-12 lg:p-16 bg-cream">
           <div className="max-w-3xl">
             {activeTab === "overview" && (
               <>

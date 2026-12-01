@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import axios from "axios";
+import { CATEGORIES_PATH, loadCached } from "../../lib/api";
 
 interface ICategoryCard {
   id: string;
@@ -29,30 +29,23 @@ export default function CategorySection() {
   const currentIndexRef = useRef(0);
 
   useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        const baseUrl = process.env.NEXT_PUBLIC_API_URL
-          ? process.env.NEXT_PUBLIC_API_URL.replace('/api', '')
-          : 'http://localhost:5000';
-        const res = await axios.get(`${baseUrl}/api/v1/categories`);
-        if (res.data.success && res.data.data) {
-          const activeCats = res.data.data.filter((c: any) => c.status === 'ACTIVE').slice(0, 3);
+    loadCached(CATEGORIES_PATH, (data: any) => {
+      if (data?.success && data.data) {
+        const activeCats = data.data.filter((c: any) => c.status === 'ACTIVE').slice(0, 3);
 
-          if (activeCats.length > 0) {
-            const formatted = activeCats.map((c: any) => ({
-              id: c.name.toLowerCase().replace(/\s+/g, '-'),
-              label: c.name,
-              image: c.image || '',
-              alt: `${c.name} category`
-            }));
-            setCategories(formatted);
-          }
+        if (activeCats.length > 0) {
+          const formatted = activeCats.map((c: any) => ({
+            id: c.name.toLowerCase().replace(/\s+/g, '-'),
+            label: c.name,
+            image: c.image || '',
+            alt: `${c.name} category`
+          }));
+          setCategories(formatted);
         }
-      } catch (err) {
-        console.error("Failed to fetch categories", err);
       }
-    };
-    fetchCategories();
+    }).catch((err) => {
+      console.error("Failed to fetch categories", err);
+    });
   }, []);
 
   useEffect(() => {
@@ -122,19 +115,19 @@ export default function CategorySection() {
           className={`font-sans font-semibold text-xs tracking-[0.3em] uppercase text-brand-800 mb-4 transition-all duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
         >
-          THE SOAP COLLECTION
+          THE COLLECTION
         </p>
         <h2
           className={`font-serif font-normal text-4xl md:text-5xl lg:text-7xl text-ink-900 leading-tight mb-6 transition-all duration-700 delay-100 ease-[cubic-bezier(0.25,0.1,0.25,1)] motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
         >
-          Find Your Bar
+          Find Your Favourite
         </h2>
         <p
           className={`font-sans font-normal text-lg md:text-xl text-ink-500 leading-relaxed max-w-3xl mx-auto transition-all duration-700 delay-200 ease-[cubic-bezier(0.25,0.1,0.25,1)] motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
         >
-          Explore our handcrafted soaps, where pure ingredients meet a rich, indulgent lather.
+          Explore our natural care range, where pure ingredients meet everyday indulgence.
         </p>
       </div>
 

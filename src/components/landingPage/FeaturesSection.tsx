@@ -19,18 +19,18 @@ const features: Feature[] = [
     description: "Made with nourishing plant oils like coconut and olive that cleanse gently without stripping your skin of its natural moisture."
   },
   {
-    id: "rich-lather",
+    id: "gentle-cleanse",
     step: "02",
-    category: "LATHER",
-    title: "Rich, Creamy Lather",
-    description: "A dense, creamy foam that lifts away dirt and sweat, leaving your skin soft, clean and refreshed after every wash."
+    category: "CARE",
+    title: "Gentle, Effective Care",
+    description: "Gently lifts away dirt and sweat, leaving your skin soft, clean and refreshed after every use."
   },
   {
     id: "long-lasting",
     step: "03",
     category: "QUALITY",
-    title: "Long-Lasting Bars",
-    description: "Carefully cured to make every bar harder and longer-lasting, so it stays firm and fresh wash after wash."
+    title: "Made to Last",
+    description: "Carefully formulated so every product stays fresh and effective, use after use."
   },
   {
     id: "clean-conscious",
@@ -94,7 +94,7 @@ export default function FeaturesSection() {
             style={{ transitionDelay: "200ms" }}
           >
             <p className="font-sans font-normal text-base md:text-lg text-ink-400 leading-relaxed">
-              Every bar of CHOOSEME is crafted with pure, natural ingredients to cleanse, nourish, and refresh your skin every day.
+              Every CHOOSEME product is crafted with pure, natural ingredients to cleanse, nourish, and refresh your skin every day.
             </p>
           </div>
         </div>

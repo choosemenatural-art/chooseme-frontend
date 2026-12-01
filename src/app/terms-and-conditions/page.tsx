@@ -20,7 +20,7 @@ export default function TermsAndConditionsPage() {
         content="Read the Terms & Conditions of CHOOSEME. Learn about the rules and regulations for using our website."
       />
 
-      <main id="top" className="min-h-screen bg-ink-50">
+      <main id="top" className="min-h-screen bg-cream">
         {/* ── Hero ─────────────────────────────────────────────────── */}
         <section
           className="relative w-full pt-32 md:pt-40 pb-36 md:pb-48"
@@ -87,7 +87,7 @@ export default function TermsAndConditionsPage() {
               <section>
                 <h2 className="text-2xl font-bold text-ink-900 mb-4">1. General</h2>
                 <p>
-                  CHOOSEME operates this website to provide soap and bath products. By using this site, you confirm that you are at least 18 years old or using it under supervision.
+                  CHOOSEME operates this website to provide personal care products. By using this site, you confirm that you are at least 18 years old or using it under supervision.
                 </p>
               </section>
 

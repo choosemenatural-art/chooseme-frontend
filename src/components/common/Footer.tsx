@@ -13,12 +13,6 @@ const Instagram = (props: any) => (
   </svg>
 );
 
-const shopLinks = [
-  { label: "Skin Care", href: "/products?category=skin-care" },
-  { label: "Lip Care", href: "/products?category=lip-care" },
-  { label: "Body Care", href: "/products?category=body-care" },
-];
-
 const contacts = [
   {
     icon: MapPin,
@@ -59,7 +53,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-ink-50 w-full border-t border-ink-200">
+    <footer className="bg-cream w-full border-t border-ink-200">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 pt-8 md:pt-12 pb-8">
         {/* Footer Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-12 lg:gap-16">
@@ -78,7 +72,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="font-sans font-normal text-base text-ink-500 leading-relaxed mb-8 max-w-sm">
-              Handcrafted soaps for a better bath. Our carefully crafted bars are made with pure ingredients to turn your everyday routine into a refreshing ritual.
+              Natural care, thoughtfully made. Our products are crafted with pure ingredients to turn your everyday routine into a refreshing ritual.
             </p>
             <div className="flex gap-3 flex-wrap">
               {socials.map(({ icon: Icon, label, href }) => (
@@ -96,29 +90,8 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Links Section */}
-          <div className="lg:col-span-4">
-            {/* Column 2 — Shop Collections */}
-            <div>
-              <ColumnTitle>SHOP COLLECTIONS</ColumnTitle>
-              <ul className="space-y-4">
-                {shopLinks.map(({ label, href }) => (
-                  <li key={label}>
-                    <Link
-                      href={href}
-                      className="font-sans font-normal text-base text-ink-600 hover:text-brand-800 transition-colors duration-200"
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-          </div>
-
-          {/* Column 4 — Get In Touch */}
-          <div className="lg:col-span-4">
+          {/* Column 2 — Get In Touch */}
+          <div className="lg:col-span-4 lg:col-start-9">
             <ColumnTitle>GET IN TOUCH</ColumnTitle>
             <ul className="space-y-6">
               {contacts.map(({ icon: Icon, label, value, href }) => (
@@ -150,7 +123,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="mt-16 pt-8 border-t border-ink-200 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="font-sans font-normal text-sm text-ink-500 flex items-center gap-1.5">
-            © {year} CHOOSEME Soaps. Crafted with{" "}
+            © {year} CHOOSEME. Crafted with{" "}
             <Heart size={14} className="text-brand-500 fill-brand-500 inline" />{" "}
             for you.
           </p>

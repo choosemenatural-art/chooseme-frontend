@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import axios from "axios";
+import { PRODUCTS_PATH, loadCached } from "../../lib/api";
 import { useCart } from "../../context/CartContext";
 
 interface Product {
@@ -66,7 +66,7 @@ function ProductCard({ product, isVisible, index }: { product: Product; isVisibl
                 src={img}
                 alt={`${product.name} product image ${i + 1}`}
                 fill
-                loading={index > 2 ? "lazy" : "eager"}
+                loading={i === 0 && index <= 2 ? "eager" : "lazy"}
                 sizes="(max-width: 640px) 280px, (max-width: 1024px) 33vw, 20vw"
                 className={`object-cover transition-all duration-500 ease-in-out group-hover:scale-105 ${hasMultipleImages
                   ? i === 0
@@ -118,14 +118,9 @@ export default function ProductSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const fetchLandingProducts = async () => {
-      try {
-        const baseUrl = process.env.NEXT_PUBLIC_API_URL
-          ? process.env.NEXT_PUBLIC_API_URL.replace('/api', '')
-          : 'http://localhost:5000';
-        const res = await axios.get(`${baseUrl}/api/v1/products`);
-        if (res.data.success && res.data.data) {
-          const landingProds = res.data.data.filter((p: any) => p.showOnLandingPage === true);
+    loadCached(PRODUCTS_PATH, (data: any) => {
+        if (data?.success && data.data) {
+          const landingProds = data.data.filter((p: any) => p.showOnLandingPage === true);
 
           const mappedProds = landingProds.map((p: any) => ({
             id: p._id,
@@ -140,11 +135,9 @@ export default function ProductSection() {
           }));
           setProducts(mappedProds);
         }
-      } catch (err) {
-        console.error("Failed to fetch landing products", err);
-      }
-    };
-    fetchLandingProducts();
+    }).catch((err) => {
+      console.error("Failed to fetch landing products", err);
+    });
   }, []);
 
   useEffect(() => {

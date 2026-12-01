@@ -3,7 +3,7 @@
 import { useState, useEffect, Suspense, useCallback, useMemo, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import axios from "axios";
+import { CATEGORIES_PATH, PRODUCTS_PATH, cachedGet, peekCached } from "../../lib/api";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useCart } from "../../context/CartContext";
 import { SlidersHorizontal, X, ChevronLeft } from "lucide-react";
@@ -360,22 +360,8 @@ function ProductsContent() {
   const ITEMS_PER_PAGE = 8;
 
   useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        setLoading(true);
-        const baseUrl = process.env.NEXT_PUBLIC_API_URL
-          ? process.env.NEXT_PUBLIC_API_URL.replace('/api', '')
-          : 'http://localhost:5000';
-
-        const [prodRes, catRes] = await Promise.all([
-          axios.get(`${baseUrl}/api/v1/products`),
-          axios.get(`${baseUrl}/api/v1/categories`)
-        ]);
-
-        const prodJson = prodRes.data;
-        const catJson = catRes.data;
-
-        if (catJson.success && catJson.data) {
+    const apply = (prodJson: any, catJson: any) => {
+        if (catJson?.success && catJson.data) {
           const activeBackendCats = catJson.data.filter((c: any) => c.status === 'ACTIVE');
           const dynamicCategories = [
             { id: "all", label: "All Categories" },
@@ -386,7 +372,7 @@ function ProductsContent() {
           ];
           setCategories(dynamicCategories);
 
-          if (prodJson.success && prodJson.data) {
+          if (prodJson?.success && prodJson.data) {
             const activeCatNames = activeBackendCats.map((c: any) => c.name.toLowerCase());
 
             const activeProducts = prodJson.data.filter((p: any) =>
@@ -408,13 +394,24 @@ function ProductsContent() {
             setProducts(mappedProds);
           }
         }
-      } catch (error) {
-        console.error("Failed to fetch products:", error);
-      } finally {
-        setLoading(false);
-      }
     };
-    fetchProducts();
+
+    // Render instantly from the session cache when available, then refresh.
+    const cachedProds = peekCached(PRODUCTS_PATH);
+    const cachedCats = peekCached(CATEGORIES_PATH);
+    if (cachedProds && cachedCats) {
+      apply(cachedProds, cachedCats);
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
+
+    Promise.all([cachedGet(PRODUCTS_PATH), cachedGet(CATEGORIES_PATH)])
+      .then(([prodJson, catJson]) => {
+        if (prodJson !== cachedProds || catJson !== cachedCats) apply(prodJson, catJson);
+      })
+      .catch((error) => console.error("Failed to fetch products:", error))
+      .finally(() => setLoading(false));
   }, []);
 
   useEffect(() => {
@@ -500,7 +497,7 @@ function ProductsContent() {
       <div className="flex min-h-[calc(100vh-5rem)]">
 
         {/* ── Desktop Sidebar ─────────────────────────────────────── */}
-        <aside className="hidden lg:block w-72 xl:w-80 bg-ink-50 border-r border-ink-200 sticky top-20 h-[calc(100vh-5rem)] overflow-y-auto shrink-0">
+        <aside className="hidden lg:block w-72 xl:w-80 bg-cream border-r border-ink-200 sticky top-20 h-[calc(100vh-5rem)] overflow-y-auto shrink-0">
           <FilterSidebar {...sidebarProps} />
         </aside>
 

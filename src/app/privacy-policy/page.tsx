@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
         content="Read the Privacy Policy of CHOOSEME. Learn how we collect, use, and protect your data."
       />
 
-      <main id="top" className="min-h-screen bg-ink-50">
+      <main id="top" className="min-h-screen bg-cream">
         {/* ── Hero ─────────────────────────────────────────────────── */}
         <section
           className="relative w-full pt-32 md:pt-40 pb-36 md:pb-48"
