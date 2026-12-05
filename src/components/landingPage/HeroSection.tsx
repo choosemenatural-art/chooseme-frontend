@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { API_BASE, BANNERS_PATH, loadCached } from "../../lib/api";
+import { BACKEND_ORIGIN, BANNERS_PATH, loadCached, warnFetchFailed } from "../../lib/api";
 
 // Show the branded preloader at most once per browser session.
 const PRELOADER_KEY = "chooseme_preloader_seen";
@@ -33,29 +33,18 @@ interface ISlide {
 export default function HeroSection() {
   // No static fallback: the hero stays plain white until real banners load.
   const [allSlides, setAllSlides] = useState<ISlide[]>([]);
-  const [isMobile, setIsMobile] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   // Client-side navigations back to "/" skip the preloader entirely.
   const [isLoading, setIsLoading] = useState(() => !preloaderSeen);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
 
+
   const minSwipeDistance = 50;
 
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    // Only run on client side
-    if (typeof window !== "undefined") {
-      handleResize();
-      window.addEventListener("resize", handleResize);
-      return () => window.removeEventListener("resize", handleResize);
-    }
-  }, []);
 
   useEffect(() => {
-    const baseUrl = API_BASE;
+    const baseUrl = BACKEND_ORIGIN; // uploaded images are served by the backend
     loadCached(BANNERS_PATH, (data: any) => {
       if (data?.success && data.data && data.data.length > 0) {
         const activeBanners: IBanner[] = data.data.filter(
@@ -78,7 +67,7 @@ export default function HeroSection() {
         }
       }
     }).catch((err) => {
-      console.error("Failed to fetch banners", err);
+      warnFetchFailed("banners", err);
     });
   }, []);
 
@@ -105,13 +94,8 @@ export default function HeroSection() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Filter slides dynamically based on screen size
-  const displaySlides = allSlides.filter(slide =>
-    isMobile ? !!slide.mobileImage : true
-  );
-
-  // On mobile, if no banner has a mobile image, fall back to the desktop banners.
-  const finalSlides = displaySlides.length > 0 ? displaySlides : allSlides;
+  // Every banner shows on every screen size (phones use the full artwork too).
+  const finalSlides = allSlides;
 
   useEffect(() => {
     if (currentSlide >= finalSlides.length) {
@@ -164,31 +148,57 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative w-full h-[80vh] md:h-screen overflow-hidden bg-cream touch-pan-y"
+      // Full-width banner. Artwork keeps its natural shape (full width, auto
+      // height); on tablet/desktop the height is capped at 47vw (a 1920x900
+      // image), so wide 16:9 art only loses thin top/bottom background strips,
+      // never its sides. Slides share one grid cell so they can cross-fade.
+      className={`relative w-full mt-24 lg:mt-28 grid overflow-hidden bg-cream touch-pan-y ${finalSlides.length === 0 ? "min-h-[60vh] md:min-h-[47vw]" : ""}`}
       aria-label="Hero section"
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Preloader */}
+      {/* Preloader: purely visual (pointer-events-none), unmounted after exit. */}
       <AnimatePresence>
         {isLoading && (
           <motion.div
             key="preloader"
+            aria-hidden="true"
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.6, ease: "easeInOut" }}
-            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-cream"
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-cream px-6 pointer-events-none"
           >
-            <h1 className="text-ink-950 font-sans font-black text-4xl sm:text-5xl md:text-7xl tracking-[0.2em] uppercase mb-8">
-              CHOOSEME
-            </h1>
-            <div className="w-64 md:w-80 h-[2px] bg-ink-100 overflow-hidden relative">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="relative w-16 h-16 sm:w-20 sm:h-20 mb-5"
+            >
+              <Image src="/logo-mark.png" alt="" fill priority sizes="80px" className="object-contain" />
+            </motion.div>
+            <motion.p
+              initial={{ opacity: 0, y: 12, letterSpacing: "0.32em" }}
+              animate={{ opacity: 1, y: 0, letterSpacing: "0.18em" }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+              className="font-serif text-brand-900 text-[clamp(1.75rem,7vw,3.75rem)] uppercase leading-none text-center"
+            >
+              Choose Me
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="mt-3 font-sans font-semibold text-[11px] sm:text-xs tracking-[0.5em] uppercase text-brand-600"
+            >
+              Natural
+            </motion.p>
+            <div className="mt-8 w-40 sm:w-56 h-px bg-brand-100 overflow-hidden">
               <motion.div
-                initial={{ width: 0 }}
-                animate={{ width: "100%" }}
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
                 transition={{ duration: PRELOADER_MAX_MS / 1000, ease: "easeInOut" }}
-                className="h-full bg-brand-400"
+                className="h-full w-full origin-left bg-brand-500"
               />
             </div>
           </motion.div>
@@ -205,55 +215,44 @@ export default function HeroSection() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.8, ease: "easeInOut" }}
-              className="absolute inset-0 overflow-hidden"
+              className="relative col-start-1 row-start-1 overflow-hidden"
               style={{ willChange: "opacity" }}
             >
-              <motion.div
-                initial={{ scale: 1 }}
-                animate={{ scale: 1.15 }}
-                transition={{ duration: 10, ease: "easeOut" }}
-                className="absolute inset-0 origin-center"
-              >
-                <div className="hidden md:block absolute inset-0">
-                  <Image
-                    src={slide.image}
-                    alt={slide.alt}
-                    fill
-                    priority={index === 0}
-                    sizes="100vw"
-                    className="object-cover"
-                    onLoad={index === 0 && isLoading ? hidePreloader : undefined}
-                    unoptimized={slide.image.startsWith("http://localhost")}
-                  />
-                </div>
-                <div className="block md:hidden absolute inset-0">
-                  <Image
-                    src={slide.mobileImage || slide.image}
-                    alt={slide.alt}
-                    fill
-                    priority={index === 0}
-                    sizes="100vw"
-                    className="object-cover object-center"
-                    onLoad={index === 0 && isLoading ? hidePreloader : undefined}
-                    unoptimized={(slide.mobileImage || slide.image).startsWith("http://localhost")}
-                  />
-                </div>
-              </motion.div>
+              {/* The full (desktop) artwork on every screen: full width, natural
+                  height. Phones get it at ~16:9 (about 240px tall) so the whole
+                  scene shows without side clipping; the separate phone image was a
+                  tighter 2:3 crop of the scene that ran ~650px tall. Tablet and
+                  desktop cap the height at 47vw (see section comment). */}
+              <Image
+                src={slide.image}
+                alt={slide.alt}
+                width={0}
+                height={0}
+                priority={index === 0}
+                sizes="100vw"
+                className="w-full h-auto md:max-h-[47vw] object-cover object-center"
+                onLoad={index === 0 && isLoading ? hidePreloader : undefined}
+                unoptimized={slide.image.startsWith("http://localhost")}
+              />
 
+              {/* Scrim keeps text legible over busy product photography */}
+              {(slide.headline || slide.subheadline) && (
+                <div className="absolute inset-0 bg-gradient-to-b from-brand-950/10 via-brand-950/30 to-brand-950/55" />
+              )}
 
               {/* Content specific to this slide */}
-              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center px-4 pointer-events-none">
+              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center px-6 sm:px-10 pointer-events-none">
 
                 {/* Headline (optional) */}
                 {slide.headline && (
-                  <h1 className="mb-6 text-white drop-shadow-sm font-sans font-normal text-4xl md:text-6xl lg:text-8xl tracking-[0.2em] md:tracking-[0.2em] uppercase pointer-events-auto">
+                  <h1 className="mb-3 md:mb-5 max-w-5xl text-white font-serif font-normal text-[clamp(2rem,7vw,5.5rem)] leading-[1.05] tracking-[0.08em] uppercase [text-shadow:0_2px_24px_rgb(5_36_19/0.35)] pointer-events-auto">
                     {slide.headline}
                   </h1>
                 )}
 
                 {/* Subheadline (optional) */}
                 {slide.subheadline && (
-                  <p className="mb-10 text-white/90 max-w-xl font-sans font-normal text-base md:text-lg lg:text-xl tracking-wide pointer-events-auto">
+                  <p className="text-white/95 max-w-xl font-sans font-normal text-[clamp(0.95rem,2.2vw,1.25rem)] leading-relaxed tracking-wide [text-shadow:0_1px_12px_rgb(5_36_19/0.4)] pointer-events-auto">
                     {slide.subheadline}
                   </p>
                 )}
@@ -283,7 +282,7 @@ export default function HeroSection() {
           </button>
 
           {/* Dots Indicator */}
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2" role="tablist">
+          <div className="absolute bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 flex gap-2" role="tablist">
             {finalSlides.map((slide, index) => (
               <button
                 key={slide.id}
@@ -292,7 +291,7 @@ export default function HeroSection() {
                 aria-label={`Go to slide ${index + 1}`}
                 onClick={() => goToSlide(index)}
                 className={`transition-colors duration-300 motion-reduce:transition-none focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 focus:ring-offset-black ${currentSlide === index
-                    ? "w-2.5 h-2.5 rounded-full bg-brand-500"
+                    ? "w-6 h-2.5 rounded-full bg-white"
                     : "w-2.5 h-2.5 rounded-full bg-white/50"
                   }`}
               />

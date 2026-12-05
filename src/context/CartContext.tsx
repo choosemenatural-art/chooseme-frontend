@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE, warnFetchFailed } from "../lib/api";
 import { createContext, useContext, useState, useEffect } from "react";
 import axios from "axios";
 
@@ -36,7 +37,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [isLoaded, setIsLoaded] = useState(false);
 
   const getApiUrl = () => {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace(/\/api\/?$/, "") : 'http://localhost:5000';
+    const baseUrl = API_BASE;
     return `${baseUrl}/api/v1`;
   };
 
@@ -76,7 +77,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
             localStorage.setItem("chooseme_cart", JSON.stringify(items));
           }
         } catch (err) {
-          console.error("Failed to fetch cart from backend", err);
+          warnFetchFailed("cart", err);
           const localCart = localStorage.getItem("chooseme_cart");
           if (localCart) setCartItems(JSON.parse(localCart));
         }

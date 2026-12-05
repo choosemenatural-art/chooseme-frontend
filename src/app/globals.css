@@ -1,38 +1,71 @@
 @import "tailwindcss";
 
-/* Chooseme palette, sampled from the logo. Change colours here. */
-@theme {
-  --color-brand-50: #edfbf2;
-  --color-brand-100: #d3f5df;
-  --color-brand-200: #a8ebc2;
-  --color-brand-300: #6fdc9d;
-  --color-brand-400: #22bf6a;
-  --color-brand-500: #009a47;
-  --color-brand-600: #00823c;
-  --color-brand-700: #006f35;
-  --color-brand-800: #00562a;
-  --color-brand-900: #003f20;
-  --color-brand-950: #002412;
+/*
+ * Choose Me Natural design tokens: sampled from the CM monogram
+ * (bright emerald #0fa046 → deep forest #052413). Keep this block identical
+ * in chooseme-frontend and chooseme-admin globals.css.
+ * `static` emits every variable so inline styles can use var(--color-*).
+ */
+@theme static {
+  /* Botanical emerald: primary brand, the logo's leaf/"M" gradient */
+  --color-brand-50: #eef6ef;  /* botanical mist: hover, subtle badges */
+  --color-brand-100: #d8ebdb; /* aloe sage: active pills, icon tiles */
+  --color-brand-200: #b2d6b9;
+  --color-brand-300: #7fba8b;
+  --color-brand-400: #3f9a57;
+  --color-brand-500: #158a43;
+  --color-brand-600: #0f7638;
+  --color-brand-700: #0c602f;
+  --color-brand-800: #0b4d27;
+  --color-brand-900: #093c20;
+  --color-brand-950: #052413;
 
-  --color-ink-50: #f5f8f6;
-  --color-ink-100: #e9efeb;
-  --color-ink-200: #d9e2dc;
-  --color-ink-300: #bccac2;
-  --color-ink-400: #8a9d92;
-  --color-ink-500: #61756a;
-  --color-ink-600: #47594e;
-  --color-ink-700: #34453b;
-  --color-ink-800: #1f3028;
-  --color-ink-900: #11231a;
-  --color-ink-950: #07160f;
+  /* Forest ink: warm olive neutrals for text, borders, surfaces */
+  --color-ink-50: #f8f6f0;
+  --color-ink-100: #efece3;
+  --color-ink-200: #e1ddd0;
+  --color-ink-300: #c8c4b3;
+  --color-ink-400: #9a9a87;
+  --color-ink-500: #6e7262;
+  --color-ink-600: #545a4b;
+  --color-ink-700: #3d4538;
+  --color-ink-800: #283127;
+  --color-ink-900: #18221a;
+  --color-ink-950: #0d150f;
 
-  --color-cream: #f4ebdc;
+  /* Organic ivory canvas */
+  --color-cream: #f6efe2;
+  --color-parchment: #ede4d3;
+
+  /* Status colours: Tailwind's red/amber remapped to terracotta/ochre so
+     every existing red-* / amber-* class follows the brand automatically. */
+  --color-red-50: #fbf1ed;
+  --color-red-100: #f6ded5;
+  --color-red-200: #ecbcab;
+  --color-red-300: #df957d;
+  --color-red-400: #cf7257;
+  --color-red-500: #b9573c;
+  --color-red-600: #9f4530;
+  --color-red-700: #833828;
+  --color-red-800: #6a2f23;
+  --color-red-900: #57291f;
+
+  --color-amber-50: #fbf6ea;
+  --color-amber-100: #f5e8c8;
+  --color-amber-200: #ebd193;
+  --color-amber-300: #dfb560;
+  --color-amber-400: #d29e3e;
+  --color-amber-500: #bd842a;
+  --color-amber-600: #a06a21;
+  --color-amber-700: #80521e;
+  --color-amber-800: #69431e;
+  --color-amber-900: #58391c;
 }
 
 
 :root {
-  --background: #f4ebdc;
-  --foreground: #11231a;
+  --background: var(--color-cream);
+  --foreground: var(--color-ink-900);
 }
 
 @theme inline {
@@ -46,7 +79,29 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip; /* no stray horizontal scroll on phones */
+}
+
+h1, h2, h3 {
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+::selection {
+  background: var(--color-brand-100);
+  color: var(--color-brand-900);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
 }
 
 /* Hide scrollbar for Chrome, Safari and Opera */

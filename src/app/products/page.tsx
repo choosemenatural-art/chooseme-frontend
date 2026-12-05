@@ -3,7 +3,7 @@
 import { useState, useEffect, Suspense, useCallback, useMemo, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CATEGORIES_PATH, PRODUCTS_PATH, cachedGet, peekCached } from "../../lib/api";
+import { CATEGORIES_PATH, PRODUCTS_PATH, cachedGet, peekCached, warnFetchFailed } from "../../lib/api";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useCart } from "../../context/CartContext";
 import { SlidersHorizontal, X, ChevronLeft } from "lucide-react";
@@ -78,7 +78,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
   return (
     <article
       aria-label={product.name}
-      className="bg-cream rounded-2xl overflow-hidden border border-ink-100 hover:shadow-lg transition-shadow duration-300 group flex flex-col motion-reduce:transition-none"
+      className="min-w-0 bg-white rounded-2xl overflow-hidden border border-ink-200/70 hover:shadow-lg hover:shadow-brand-950/5 transition-shadow duration-300 group flex flex-col motion-reduce:transition-none"
       style={{ animationDelay: `${index * 60}ms` }}
     >
       <Link href={`/products/${product.id}`} className="flex flex-col flex-grow focus:outline-none focus:ring-2 focus:ring-brand-500">
@@ -103,8 +103,8 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
         </div>
 
         {/* Content */}
-        <div className="px-4 pt-4 pb-3 flex flex-col flex-grow text-center">
-          <h3 className="font-sans font-bold text-sm md:text-base text-ink-900 leading-tight mb-2 md:mb-3 line-clamp-2">
+        <div className="px-3 sm:px-4 pt-4 pb-3 flex flex-col flex-grow text-center">
+          <h3 className="font-sans font-semibold text-sm md:text-base text-ink-900 leading-snug mb-2 md:mb-3 line-clamp-2 break-words">
             {product.name}
           </h3>
           <div className="flex items-center justify-center gap-1.5 md:gap-2 mb-2">
@@ -117,9 +117,9 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
         <button
           onClick={handleAddToCart}
           aria-label={`Add ${product.name} to cart`}
-          className={`w-full text-white font-bold text-[10px] md:text-xs uppercase tracking-widest py-2 md:py-3 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 motion-reduce:transition-none ${isAdded
+          className={`w-full min-h-11 px-2 whitespace-nowrap text-white font-bold text-[10px] sm:text-[11px] md:text-xs uppercase tracking-wider md:tracking-widest rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 motion-reduce:transition-none ${isAdded
             ? "bg-brand-600 hover:bg-brand-700"
-            : "bg-ink-900 hover:bg-ink-800"
+            : "bg-brand-800 hover:bg-brand-900"
             }`}
         >
           {isAdded ? "ADDED TO CART" : "ADD TO CART"}
@@ -410,7 +410,7 @@ function ProductsContent() {
       .then(([prodJson, catJson]) => {
         if (prodJson !== cachedProds || catJson !== cachedCats) apply(prodJson, catJson);
       })
-      .catch((error) => console.error("Failed to fetch products:", error))
+      .catch((error) => warnFetchFailed("products", error))
       .finally(() => setLoading(false));
   }, []);
 
@@ -493,7 +493,7 @@ function ProductsContent() {
   };
 
   return (
-    <div className="min-h-screen bg-cream pt-30">
+    <div className="flex-1 bg-cream pt-30">
       <div className="flex min-h-[calc(100vh-5rem)]">
 
         {/* ── Desktop Sidebar ─────────────────────────────────────── */}
@@ -505,7 +505,7 @@ function ProductsContent() {
         {drawerOpen && (
           <>
             <div
-              className="fixed inset-0 z-40 bg-black/40 lg:hidden"
+              className="fixed inset-0 z-40 bg-brand-950/40 lg:hidden"
               onClick={() => setDrawerOpen(false)}
               aria-hidden="true"
             />
@@ -609,7 +609,7 @@ function ProductsContent() {
 export default function ProductsPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-cream pt-20 flex items-center justify-center">
+      <div className="flex-1 bg-cream pt-20 flex items-center justify-center">
         <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-ink-900"></div>
       </div>
     }>

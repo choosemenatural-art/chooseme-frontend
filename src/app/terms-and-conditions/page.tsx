@@ -14,19 +14,19 @@ export default function TermsAndConditionsPage() {
 
   return (
     <>
-      <title>Terms & Conditions – CHOOSEME</title>
+      <title>Terms & Conditions – Choose Me Natural</title>
       <meta
         name="description"
-        content="Read the Terms & Conditions of CHOOSEME. Learn about the rules and regulations for using our website."
+        content="Read the Terms & Conditions of Choose Me Natural. Learn about the rules and regulations for using our website."
       />
 
-      <main id="top" className="min-h-screen bg-cream">
+      <main id="top" className="flex-1 bg-cream">
         {/* ── Hero ─────────────────────────────────────────────────── */}
         <section
           className="relative w-full pt-32 md:pt-40 pb-36 md:pb-48"
           style={{
             background:
-              "linear-gradient(135deg, #002412 0%, #00562a 50%, #006f35 100%)",
+              "linear-gradient(135deg, var(--color-brand-950) 0%, var(--color-brand-800) 55%, var(--color-brand-700) 100%)",
           }}
         >
           <div className="max-w-4xl mx-auto px-6 text-center">
@@ -71,7 +71,7 @@ export default function TermsAndConditionsPage() {
                   "opacity 0.6s ease 300ms, transform 0.6s ease 300ms",
               }}
             >
-              Welcome to CHOOSEME. By accessing or using our website, you agree to comply with these Terms & Conditions.
+              Welcome to Choose Me Natural. By accessing or using our website, you agree to comply with these Terms & Conditions.
             </p>
           </div>
         </section>
@@ -87,7 +87,7 @@ export default function TermsAndConditionsPage() {
               <section>
                 <h2 className="text-2xl font-bold text-ink-900 mb-4">1. General</h2>
                 <p>
-                  CHOOSEME operates this website to provide personal care products. By using this site, you confirm that you are at least 18 years old or using it under supervision.
+                  Choose Me Natural operates this website to provide personal care products. By using this site, you confirm that you are at least 18 years old or using it under supervision.
                 </p>
               </section>
 
@@ -128,13 +128,13 @@ export default function TermsAndConditionsPage() {
               <section>
                 <h2 className="text-2xl font-bold text-ink-900 mb-4">6. Intellectual Property</h2>
                 <p>
-                  All content (logo, images, text) belongs to CHOOSEME and cannot be copied or reused.
+                  All content (logo, images, text) belongs to Choose Me Natural and cannot be copied or reused.
                 </p>
               </section>
 
               <section>
                 <h2 className="text-2xl font-bold text-ink-900 mb-4">7. Limitation of Liability</h2>
-                <p className="mb-4">CHOOSEME is not liable for:</p>
+                <p className="mb-4">Choose Me Natural is not liable for:</p>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>Allergic reactions (please do patch test)</li>
                   <li>Delays in delivery</li>

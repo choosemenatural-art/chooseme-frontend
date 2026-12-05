@@ -38,7 +38,7 @@ export default function ValueSection() {
           >
             <Image
               src="/images/value-image.png"
-              alt="CHOOSEME product on geometric platform"
+              alt="Choose Me Natural product on geometric platform"
               fill
               priority
               className=" object-fill transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:transform-none"
@@ -75,7 +75,7 @@ export default function ValueSection() {
                 }`}
               style={{ transitionDelay: "500ms" }}
             >
-              At CHOOSEME, we don&apos;t just create products. We create care that turns your everyday routine into a ritual.
+              At Choose Me Natural, we don&apos;t just create products. We create care that turns your everyday routine into a ritual.
             </p>
 
             {/* Feature Grid */}

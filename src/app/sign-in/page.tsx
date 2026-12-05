@@ -5,7 +5,7 @@ import GoogleAuthButton from "../../components/auth/GoogleAuthButton";
 
 export default function SignInPage() {
   return (
-    <div className="min-h-screen flex flex-col md:flex-row pt-24">
+    <div className="flex-1 flex flex-col md:flex-row pt-24">
       {/* ── Left Panel: Brand Context ── */}
       <div className="bg-brand-50 md:w-1/2 flex flex-col justify-center px-6 py-10 md:p-16 lg:p-24 relative overflow-hidden">
         {/* Subtle decorative elements */}
@@ -14,7 +14,7 @@ export default function SignInPage() {
 
         <div className="max-w-lg mx-auto relative z-10 w-full">
           <p className="font-sans font-bold text-xs uppercase tracking-[0.25em] text-ink-800 mb-6 md:mb-8">
-            CHOOSEME LUXURY COMMERCE
+            CHOOSE ME NATURAL
           </p>
 
           <h1 className="font-serif font-normal text-4xl md:text-5xl lg:text-6xl text-brand-900 leading-tight mb-6">

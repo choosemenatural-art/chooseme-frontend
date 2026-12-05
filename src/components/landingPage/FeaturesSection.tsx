@@ -94,7 +94,7 @@ export default function FeaturesSection() {
             style={{ transitionDelay: "200ms" }}
           >
             <p className="font-sans font-normal text-base md:text-lg text-ink-400 leading-relaxed">
-              Every CHOOSEME product is crafted with pure, natural ingredients to cleanse, nourish, and refresh your skin every day.
+              Every Choose Me Natural product is crafted with pure, natural ingredients to cleanse, nourish, and refresh your skin every day.
             </p>
           </div>
         </div>

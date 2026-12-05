@@ -19,12 +19,12 @@ export default function FloatingActions() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 flex flex-col gap-2 md:gap-3">
+    <div className="fixed right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] md:right-6 md:bottom-6 z-40 flex flex-col items-center gap-2 md:gap-3 pointer-events-none">
       {/* Scroll to Top */}
       <button
         onClick={scrollToTop}
-        className={`w-10 h-10 md:w-12 md:h-12 rounded-full bg-brand-600 text-white shadow-lg hover:bg-brand-700 hover:scale-110 transition-all duration-300 flex items-center justify-center ${
-          showScrollTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
+        className={`pointer-events-auto w-10 h-10 md:w-12 md:h-12 rounded-full bg-white text-brand-800 border border-ink-200 shadow-lg shadow-brand-950/10 hover:bg-brand-50 hover:scale-110 transition-all duration-300 flex items-center justify-center ${
+          showScrollTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 !pointer-events-none"
         } motion-reduce:transition-none motion-reduce:transform-none`}
         aria-label="Scroll to top"
       >
@@ -36,7 +36,7 @@ export default function FloatingActions() {
         href="https://wa.me/917510638367"
         target="_blank"
         rel="noopener noreferrer"
-        className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-brand-500 text-white shadow-lg hover:bg-brand-600 hover:scale-110 transition-all duration-200 flex items-center justify-center motion-reduce:transition-none motion-reduce:transform-none"
+        className="pointer-events-auto w-11 h-11 md:w-14 md:h-14 rounded-full bg-brand-600 text-white shadow-lg shadow-brand-950/20 hover:bg-brand-700 hover:scale-110 transition-all duration-200 flex items-center justify-center motion-reduce:transition-none motion-reduce:transform-none"
         aria-label="Contact us on WhatsApp"
       >
         <MessageCircle size={20} />

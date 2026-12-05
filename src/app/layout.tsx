@@ -18,11 +18,13 @@ const geistMono = Geist_Mono({
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "CHOOSEME | Natural Personal Care",
-  description: "Natural, premium personal care for your everyday self-care ritual.",
+  title: "Choose Me Natural | Natural Personal Care",
+  description: "Choose Me Natural: natural, premium personal care for your everyday self-care ritual.",
+  applicationName: "Choose Me Natural",
 };
 
 import { CartProvider } from "../context/CartContext";
@@ -30,7 +32,7 @@ import { ToastProvider } from "../context/ToastContext";
 import GoogleOAuthWrapper from "../components/auth/GoogleOAuthWrapper";
 
 import { preconnect } from "react-dom";
-import { API_BASE } from "../lib/api";
+import { BACKEND_ORIGIN } from "../lib/apiBase";
 
 export default function RootLayout({
   children,
@@ -40,7 +42,7 @@ export default function RootLayout({
   // Open the connection to the API early so the first data requests start
   // without paying DNS + TLS setup after the page has hydrated.
   try {
-    preconnect(new URL(API_BASE).origin, { crossOrigin: "anonymous" });
+    preconnect(new URL(BACKEND_ORIGIN).origin, { crossOrigin: "anonymous" });
   } catch {
     // Malformed NEXT_PUBLIC_API_URL: skip the hint.
   }
@@ -50,7 +52,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col relative" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col relative bg-cream text-ink-900" suppressHydrationWarning>
         <ToastProvider>
           <CartProvider>
             <GoogleOAuthWrapper>

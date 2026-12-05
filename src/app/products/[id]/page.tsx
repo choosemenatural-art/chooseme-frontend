@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CATEGORIES_PATH, PRODUCTS_PATH, cachedGet, peekCached } from "../../../lib/api";
+import { CATEGORIES_PATH, PRODUCTS_PATH, cachedGet, peekCached, warnFetchFailed } from "../../../lib/api";
 import { useParams, useRouter } from "next/navigation";
 import {
   ShoppingBag, ChevronRight,
@@ -103,7 +103,7 @@ export default function ProductDetailPage() {
       .then(([prodJson, catJson]) => {
         if (prodJson !== cachedProds || catJson !== cachedCats) apply(prodJson, catJson);
       })
-      .catch((error) => console.error("Failed to fetch product:", error))
+      .catch((error) => warnFetchFailed("product", error))
       .finally(() => setLoading(false));
   }, [id]);
 
@@ -139,7 +139,7 @@ export default function ProductDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-cream pt-24 flex items-center justify-center">
+      <div className="flex-1 bg-cream pt-24 flex items-center justify-center">
         <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-ink-900"></div>
       </div>
     );
@@ -147,7 +147,7 @@ export default function ProductDetailPage() {
 
   if (!product) {
     return (
-      <div className="min-h-screen bg-cream pt-24 flex flex-col items-center justify-center text-center px-6">
+      <div className="flex-1 bg-cream pt-24 flex flex-col items-center justify-center text-center px-6">
         <p className="text-6xl mb-4">🔍</p>
         <h1 className="font-sans font-bold text-3xl text-ink-900 mb-2">Product Not Found</h1>
         <p className="text-ink-500 mb-8">We couldn&apos;t find the product you&apos;re looking for.</p>
@@ -163,7 +163,7 @@ export default function ProductDetailPage() {
 
 
   return (
-    <div className="min-h-screen bg-cream pt-30">
+    <div className="flex-1 bg-cream pt-30">
 
       {/* ── Breadcrumb ── */}
       <nav
@@ -222,7 +222,7 @@ export default function ProductDetailPage() {
                     >
                       <Image src={src} alt={`Thumbnail ${i + 1}`} fill sizes="80px" className="object-cover" />
                       {!showAllThumbs && isFourth && hasMore && (
-                        <div className="absolute inset-0 bg-black/40 flex md:hidden items-center justify-center text-white backdrop-blur-[1px]">
+                        <div className="absolute inset-0 bg-brand-950/40 flex md:hidden items-center justify-center text-white backdrop-blur-[1px]">
                           <Plus size={28} strokeWidth={2.5} />
                         </div>
                       )}
@@ -351,7 +351,7 @@ export default function ProductDetailPage() {
       <section className="bg-cream py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
           <div className="flex items-center justify-between mb-10">
-            <h2 className="font-sans font-black text-2xl md:text-3xl uppercase tracking-[0.12em] text-ink-900">
+            <h2 className="font-serif font-normal text-[clamp(1.75rem,4vw,2.25rem)] text-ink-900">
               You May Also Like
             </h2>
             <Link

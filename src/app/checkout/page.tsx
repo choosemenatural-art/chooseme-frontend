@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE, warnFetchFailed } from "../../lib/api";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -35,7 +36,7 @@ export default function CheckoutPage() {
         const { token } = JSON.parse(userStr);
         if (!token) return;
 
-        const baseUrl = process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace(/\/api\/?$/, "") : 'http://localhost:5000';
+        const baseUrl = API_BASE;
         const API_URL = `${baseUrl}/api`;
         const res = await axios.get(`${API_URL}/v1/users/addresses`, {
           headers: { 'Authorization': `Bearer ${token}` }
@@ -53,7 +54,7 @@ export default function CheckoutPage() {
           }
         }
       } catch (err) {
-        console.error("Failed to fetch addresses", err);
+        warnFetchFailed("addresses", err);
       }
     };
     fetchAddresses();
@@ -83,7 +84,7 @@ export default function CheckoutPage() {
       }
 
       const { token } = JSON.parse(userStr);
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace(/\/api\/?$/, "") : 'http://localhost:5000';
+      const baseUrl = API_BASE;
       const API_URL = `${baseUrl}/api`;
 
       const payload = {
@@ -162,7 +163,7 @@ export default function CheckoutPage() {
       const currentUser = JSON.parse(userStr);
       const { token } = currentUser;
 
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace(/\/api\/?$/, "") : 'http://localhost:5000';
+      const baseUrl = API_BASE;
       const API_URL = `${baseUrl}/api`;
 
       const selectedAddress = addresses.find(a => a.id === selectedAddressId);
@@ -207,7 +208,7 @@ export default function CheckoutPage() {
         key: key_id || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "rzp_test_YourTestKey", // Use backend key first to guarantee match
         amount: razorpayOrder.amount,
         currency: razorpayOrder.currency,
-        name: "Chooseme",
+        name: "Choose Me Natural",
         description: "Order Payment",
         order_id: razorpayOrder.id,
         handler: async function (response: any) {
@@ -247,7 +248,7 @@ export default function CheckoutPage() {
           contact: currentUser.phone || ""
         },
         theme: {
-          color: "#003f20"
+          color: "#0b4d27" // brand-800; Razorpay needs a literal hex
         }
       };
 
@@ -266,7 +267,7 @@ export default function CheckoutPage() {
 
   if (isVerifyingPayment) {
     return (
-      <div className="min-h-screen bg-cream flex flex-col items-center justify-center">
+      <div className="flex-1 bg-cream flex flex-col items-center justify-center">
         <div className="w-16 h-16 border-4 border-ink-200 border-t-brand-900 rounded-full animate-spin mb-6"></div>
         <h2 className="font-sans font-bold text-2xl text-ink-900 mb-2">Verifying Payment</h2>
         <p className="text-ink-500">Please wait while we confirm your order. Do not close this window.</p>
@@ -275,7 +276,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-cream pt-24 pb-16">
+    <div className="flex-1 bg-cream pt-24 pb-16">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 pt-8">
 
         {/* Main Title */}
@@ -294,7 +295,7 @@ export default function CheckoutPage() {
                 <div className="w-8 h-8 rounded-full bg-brand-900 text-white flex items-center justify-center text-sm font-bold flex-shrink-0 mt-1">
                   1
                 </div>
-                <h2 className="font-sans font-black text-4xl lg:text-5xl text-brand-900 uppercase tracking-tight text-left w-full leading-[1.1]">
+                <h2 className="font-serif font-normal text-[clamp(2rem,5vw,3rem)] text-brand-900 text-left w-full leading-[1.1]">
                   Shipping<br />Destination
                 </h2>
               </div>
@@ -434,7 +435,7 @@ export default function CheckoutPage() {
           <div className="relative bg-cream rounded-[2rem] w-full max-w-lg shadow-xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             {/* Header */}
             <div className="flex items-center justify-between p-6 sm:p-8 border-b border-ink-100">
-              <h2 className="font-sans font-black text-2xl text-ink-900 tracking-tight">
+              <h2 className="font-serif font-normal text-2xl text-ink-900">
                 New Shipping Address
               </h2>
               <button

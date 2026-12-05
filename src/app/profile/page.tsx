@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE, warnFetchFailed } from "../../lib/api";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
@@ -54,7 +55,7 @@ export default function ProfilePage() {
 
       if (urlToken) {
         try {
-          const baseUrl = process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace(/\/api\/?$/, "") : 'http://localhost:5000';
+          const baseUrl = API_BASE;
           const API_URL = `${baseUrl}/api`;
 
           const res = await axios.get(`${API_URL}/v1/users/profile`, {
@@ -72,7 +73,7 @@ export default function ProfilePage() {
             return;
           }
         } catch (err) {
-          console.error("Auto-login failed:", err);
+          warnFetchFailed("profile", err);
           // Fallback to regular auth below if auto-login fails
         }
       }
@@ -95,7 +96,7 @@ export default function ProfilePage() {
     if (activeTab === "addresses" && user?.token) {
       const fetchAddresses = async () => {
         try {
-          const baseUrl = process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace(/\/api\/?$/, "") : 'http://localhost:5000';
+          const baseUrl = API_BASE;
           const API_URL = `${baseUrl}/api`;
           const res = await axios.get(`${API_URL}/v1/users/addresses`, {
             headers: { 'Authorization': `Bearer ${user.token}` }
@@ -104,7 +105,7 @@ export default function ProfilePage() {
             setAddresses(res.data.data);
           }
         } catch (err: any) {
-          console.error("Failed to fetch addresses", err);
+          warnFetchFailed("addresses", err);
           if (err.response?.status === 401) {
             handleSignOut();
             showToast("Session expired. Please sign in again.", "error");
@@ -117,7 +118,7 @@ export default function ProfilePage() {
     if (user?.token && (activeTab === "orders" || activeTab === "overview")) {
       const fetchOrders = async () => {
         try {
-          const baseUrl = process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace(/\/api\/?$/, "") : 'http://localhost:5000';
+          const baseUrl = API_BASE;
           const API_URL = `${baseUrl}/api`;
           const res = await axios.get(`${API_URL}/v1/payments/myorders`, {
             headers: { 'Authorization': `Bearer ${user.token}` }
@@ -126,7 +127,7 @@ export default function ProfilePage() {
             setOrders(res.data.data);
           }
         } catch (err: any) {
-          console.error("Failed to fetch orders", err);
+          warnFetchFailed("orders", err);
           if (err.response?.status === 401) {
             handleSignOut();
             showToast("Session expired. Please sign in again.", "error");
@@ -154,7 +155,7 @@ export default function ProfilePage() {
 
     try {
       if (!user?.token) return;
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace(/\/api\/?$/, "") : 'http://localhost:5000';
+      const baseUrl = API_BASE;
       const API_URL = `${baseUrl}/api`;
 
       const payload = {
@@ -204,7 +205,7 @@ export default function ProfilePage() {
   const handleDeleteAddress = async (addressId: string) => {
     try {
       if (!user?.token) return;
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace(/\/api\/?$/, "") : 'http://localhost:5000';
+      const baseUrl = API_BASE;
       const API_URL = `${baseUrl}/api`;
 
       const res = await axios.delete(`${API_URL}/v1/users/addresses/${addressId}`, {
@@ -247,7 +248,7 @@ export default function ProfilePage() {
     setIsSavingProfile(true);
     try {
       if (!user?.token) return;
-      const baseUrl = process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace(/\/api\/?$/, "") : 'http://localhost:5000';
+      const baseUrl = API_BASE;
       const API_URL = `${baseUrl}/api`;
 
       const payload = {
@@ -279,7 +280,7 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-cream flex items-center justify-center pt-20">
+      <div className="flex-1 bg-cream flex items-center justify-center pt-20">
         <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-ink-900"></div>
       </div>
     );
@@ -293,7 +294,7 @@ export default function ProfilePage() {
     : "U";
 
   return (
-    <div className="min-h-screen bg-cream pt-20 flex justify-center">
+    <div className="flex-1 bg-cream pt-20 flex justify-center">
       <div className="max-w-[1200px] w-full flex flex-col md:flex-row bg-cream min-h-[calc(100vh-5rem)]">
 
         {/* ── Sidebar ── */}
@@ -586,7 +587,7 @@ export default function ProfilePage() {
           />
           <div className="relative bg-cream rounded-[2rem] w-full max-w-lg shadow-xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between p-6 sm:p-8 border-b border-ink-100">
-              <h2 className="font-sans font-black text-2xl text-ink-900 tracking-tight">
+              <h2 className="font-serif font-normal text-2xl text-ink-900">
                 {editingAddressId ? "Edit Shipping Address" : "New Shipping Address"}
               </h2>
               <button
@@ -703,7 +704,7 @@ export default function ProfilePage() {
           />
           <div className="relative bg-cream rounded-[2rem] w-full max-w-sm shadow-xl p-8 text-center">
             <div className="w-14 h-14 rounded-full bg-red-50 flex items-center justify-center mx-auto mb-5">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+              <svg className="text-red-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
             </div>
             <h3 className="font-bold text-xl text-ink-900 mb-2">Remove Address?</h3>
             <p className="text-sm text-ink-500 mb-8">This address will be permanently removed from your saved locations.</p>
@@ -737,7 +738,7 @@ export default function ProfilePage() {
           />
           <div className="relative bg-cream rounded-[2rem] w-full max-w-md shadow-xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between p-6 sm:p-8 border-b border-ink-100">
-              <h2 className="font-sans font-black text-2xl text-ink-900 tracking-tight">
+              <h2 className="font-serif font-normal text-2xl text-ink-900">
                 Edit Profile
               </h2>
               <button

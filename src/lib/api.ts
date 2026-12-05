@@ -1,9 +1,31 @@
 import axios from "axios";
 
-/** Backend origin, e.g. https://chooseme-backend.onrender.com (no trailing /api). */
-export const API_BASE = process.env.NEXT_PUBLIC_API_URL
-  ? process.env.NEXT_PUBLIC_API_URL.replace("/api", "").replace(/\/$/, "")
-  : "http://localhost:5000";
+import { BACKEND_ORIGIN, USE_API_PROXY } from "./apiBase";
+
+export { normalizeApiBase, BACKEND_ORIGIN } from "./apiBase";
+
+/** Prefix for API calls: "" (same-origin, proxied) in dev, the backend origin otherwise. */
+export const API_BASE = USE_API_PROXY ? "" : BACKEND_ORIGIN;
+
+// Render's free tier can take ~30-50s to wake. Every call site uses the shared
+// axios instance (they all import this module), so one default covers them all.
+axios.defaults.timeout = 60_000;
+
+/**
+ * Background (page-load) fetch failed: the UI keeps its fallback state, so log
+ * one short warning instead of console.error, which Next's dev overlay reports
+ * as a crash ("Console AxiosError: Network Error").
+ */
+export function warnFetchFailed(what: string, err: unknown) {
+  const detail = axios.isAxiosError(err)
+    ? err.response
+      ? `HTTP ${err.response.status}`
+      : err.code === "ECONNABORTED"
+        ? "timed out"
+        : "backend unreachable (waking up or offline?)"
+    : String(err);
+  console.warn(`[Choose Me] Could not load ${what}: ${detail}`);
+}
 
 // Public catalogue endpoints (products, categories, banners) are read by several
 // components on the same page and again on every navigation. Cache them so each
@@ -42,6 +64,21 @@ export function peekCached<T = any>(path: string): T | null {
 }
 
 /**
+ * Render free instances cold-start: the first hit can drop the connection or
+ * return 502/503. Retry once on network errors and 5xx; never on 4xx.
+ */
+async function getWithRetry(url: string) {
+  try {
+    return await axios.get(url);
+  } catch (err) {
+    const status = axios.isAxiosError(err) ? err.response?.status : undefined;
+    if (status !== undefined && status < 500) throw err;
+    await new Promise((r) => setTimeout(r, 1500));
+    return axios.get(url);
+  }
+}
+
+/**
  * GET `${API_BASE}${path}` with de-duplication: concurrent callers share one
  * request, and a response younger than FRESH_MS is reused without a request.
  */
@@ -52,8 +89,7 @@ export function cachedGet<T = any>(path: string): Promise<T> {
   const pending = inflight.get(path);
   if (pending) return pending as Promise<T>;
 
-  const request = axios
-    .get(`${API_BASE}${path}`)
+  const request = getWithRetry(`${API_BASE}${path}`)
     .then((res) => {
       const fresh = { t: Date.now(), data: res.data };
       memory.set(path, fresh);

@@ -6,7 +6,7 @@ import ProductSection from "../components/landingPage/ProductSection";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-cream">
+    <main className="flex-1 bg-cream">
       <HeroSection />
       <CategorySection />
       <ProductSection />

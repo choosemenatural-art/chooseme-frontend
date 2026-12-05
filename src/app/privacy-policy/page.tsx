@@ -14,19 +14,19 @@ export default function PrivacyPolicyPage() {
 
   return (
     <>
-      <title>Privacy Policy – CHOOSEME</title>
+      <title>Privacy Policy – Choose Me Natural</title>
       <meta
         name="description"
-        content="Read the Privacy Policy of CHOOSEME. Learn how we collect, use, and protect your data."
+        content="Read the Privacy Policy of Choose Me Natural. Learn how we collect, use, and protect your data."
       />
 
-      <main id="top" className="min-h-screen bg-cream">
+      <main id="top" className="flex-1 bg-cream">
         {/* ── Hero ─────────────────────────────────────────────────── */}
         <section
           className="relative w-full pt-32 md:pt-40 pb-36 md:pb-48"
           style={{
             background:
-              "linear-gradient(135deg, #002412 0%, #00562a 50%, #006f35 100%)",
+              "linear-gradient(135deg, var(--color-brand-950) 0%, var(--color-brand-800) 55%, var(--color-brand-700) 100%)",
           }}
         >
           <div className="max-w-4xl mx-auto px-6 text-center">
@@ -71,7 +71,7 @@ export default function PrivacyPolicyPage() {
                   "opacity 0.6s ease 300ms, transform 0.6s ease 300ms",
               }}
             >
-              At CHOOSEME, we value your privacy. This policy explains how we collect and use your data.
+              At Choose Me Natural, we value your privacy. This policy explains how we collect and use your data.
             </p>
           </div>
         </section>

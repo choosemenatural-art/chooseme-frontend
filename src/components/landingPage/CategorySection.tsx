@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { CATEGORIES_PATH, loadCached } from "../../lib/api";
+import { CATEGORIES_PATH, loadCached, warnFetchFailed } from "../../lib/api";
 
 interface ICategoryCard {
   id: string;
@@ -44,7 +44,9 @@ export default function CategorySection() {
         }
       }
     }).catch((err) => {
-      console.error("Failed to fetch categories", err);
+      warnFetchFailed("categories", err);
+      // Keep cached categories if we had them; otherwise drop the placeholders.
+      setCategories((prev) => (prev[0]?.id.startsWith('placeholder-') ? [] : prev));
     });
   }, []);
 
@@ -107,126 +109,84 @@ export default function CategorySection() {
     return () => observer.disconnect();
   }, []);
 
+  if (categories.length === 0) return null;
+
   return (
-    <section ref={sectionRef} className="bg-cream pt-12 md:pt-20 lg:pt-24 w-full">
+    <section ref={sectionRef} id="collections" className="bg-cream pt-10 md:pt-12 lg:pt-14 w-full scroll-mt-24 lg:scroll-mt-28">
       {/* Section Header */}
-      <div className="text-center px-6 md:px-12 max-w-4xl mx-auto mb-8 md:mb-16">
+      <div className="text-center px-5 sm:px-8 md:px-12 max-w-4xl mx-auto mb-6 sm:mb-8">
         <p
-          className={`font-sans font-semibold text-xs tracking-[0.3em] uppercase text-brand-800 mb-4 transition-all duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          className={`font-sans font-semibold text-xs tracking-[0.3em] uppercase text-brand-600 mb-3 md:mb-4 transition-all duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
         >
           THE COLLECTION
         </p>
         <h2
-          className={`font-serif font-normal text-4xl md:text-5xl lg:text-7xl text-ink-900 leading-tight mb-6 transition-all duration-700 delay-100 ease-[cubic-bezier(0.25,0.1,0.25,1)] motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          className={`font-serif font-normal text-[clamp(2.25rem,6vw,4.5rem)] text-ink-900 leading-tight mb-3 md:mb-6 transition-all duration-700 delay-100 ease-[cubic-bezier(0.25,0.1,0.25,1)] motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
         >
           Find Your Favourite
         </h2>
         <p
-          className={`font-sans font-normal text-lg md:text-xl text-ink-500 leading-relaxed max-w-3xl mx-auto transition-all duration-700 delay-200 ease-[cubic-bezier(0.25,0.1,0.25,1)] motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          className={`font-sans font-normal text-[clamp(1rem,2vw,1.25rem)] text-ink-600 leading-relaxed max-w-[34ch] sm:max-w-xl md:max-w-3xl mx-auto transition-all duration-700 delay-200 ease-[cubic-bezier(0.25,0.1,0.25,1)] motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
         >
           Explore our natural care range, where pure ingredients meet everyday indulgence.
         </p>
       </div>
 
-      {/* Category Grid with Names Below */}
+      {/* Collection cards: rounded swipe cards on phones, a full-width 3-column
+          row with small gaps on tablet+. Cards are 3:4, exactly the shape of the
+          collection photos, so a 3:4 photo fills its card with nothing cropped.
+          A photo of another shape still fills the card (object-cover), trimming
+          only its sides, never the top text (object-top). The name is a single
+          label below the card. On desktop the row width is capped so a card is
+          at most ~64% of the screen height (3:4 card: width = 0.48 x 100svh),
+          and never wider than 80rem: shorter cards without cropping. */}
       <div
         ref={scrollRef}
-        className="w-full flex overflow-x-auto snap-x snap-mandatory md:grid md:grid-cols-3 gap-0 md:gap-1 px-0 md:px-6 pb-4 border-b border-ink-100 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="w-full flex items-start overflow-x-auto snap-x snap-mandatory md:grid md:grid-cols-3 gap-0 md:gap-3 px-0 md:px-6 md:max-w-[min(80rem,calc(144svh+3rem+1.5rem))] md:mx-auto pb-4 md:pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {categories.map((category, index) => category.id.startsWith('placeholder-') ? (
-          <div key={category.id} className="w-full flex-shrink-0 snap-center flex flex-col md:w-auto md:flex-shrink md:snap-align-none px-6 md:px-0 py-4 md:py-0">
-            <div className="md:hidden rounded-[2.5rem] aspect-[4/5] bg-white" />
-            <div className="hidden md:block aspect-square lg:aspect-[4/3] bg-white" />
-            <div className="hidden md:block py-6 md:py-8 h-[72px] md:h-[88px]" />
+          <div key={category.id} aria-hidden="true" className="w-full flex-shrink-0 snap-center px-6 md:px-0 py-4 md:py-0 md:w-auto">
+            <div className="aspect-[3/4] max-w-[22rem] md:max-w-none mx-auto rounded-[2.5rem] md:rounded-none bg-parchment animate-pulse motion-reduce:animate-none" />
+            <div className="mx-auto mt-6 h-3 w-1/3 rounded bg-ink-100" />
           </div>
         ) : (
-          <div key={category.id} className="w-full flex-shrink-0 snap-center flex flex-col md:w-auto md:flex-shrink md:snap-align-none px-6 md:px-0 py-4 md:py-0">
-            {/* Mobile Card Layout (New Style) */}
+          <div
+            key={category.id}
+            className={`w-full flex-shrink-0 snap-center px-6 md:px-0 py-4 md:py-0 md:w-auto transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}
+            style={{ transitionDelay: `${index * 150}ms` }}
+          >
             <Link
               href={`/products?category=${category.id}`}
               aria-label={`Browse ${category.label}`}
-              className={`md:hidden group relative overflow-hidden rounded-[2.5rem] aspect-[4/5] block focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none shadow-xl shadow-black/10 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
-                }`}
-              style={{ transitionDelay: `${index * 150}ms` }}
+              className="group block max-w-[22rem] md:max-w-none mx-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
             >
-              {category.image ? (
-                <Image
-                  src={category.image}
-                  alt={category.alt}
-                  fill
-                  priority={index === 0}
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-[2000ms] ease-out group-hover:scale-105"
-                />
-              ) : (
-                <div className="absolute inset-0 bg-white" />
-              )}
-
-              {/* Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500 motion-reduce:transition-none" />
-
-              {/* Content Box */}
-              <div className="absolute inset-x-0 bottom-0 p-8 flex flex-col items-center justify-end gap-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-500 ease-out">
-                <h3 className="font-serif font-normal text-4xl text-white tracking-wide text-center drop-shadow-sm">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[2.5rem] md:rounded-none shadow-xl shadow-black/10 md:shadow-none bg-parchment">
+                {category.image && (
+                  <Image
+                    src={category.image}
+                    alt={category.alt}
+                    fill
+                    priority={index === 0}
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+                  />
+                )}
+              </div>
+              <div className="pt-4 pb-1 md:pt-4 md:pb-2 text-center">
+                <span className="font-sans font-bold text-xs tracking-[0.2em] uppercase text-ink-600 group-hover:text-brand-600 transition-colors duration-300 px-2">
                   {category.label}
-                </h3>
-
-                <span className="px-6 py-2.5 rounded-full bg-white/25 backdrop-blur-md border border-white/40 text-white text-xs font-sans tracking-[0.15em] uppercase font-bold shadow-lg transition-colors group-hover:bg-white/35">
-                  Explore Collection
                 </span>
               </div>
             </Link>
-
-            {/* Desktop Card Layout (Original Style) */}
-            <Link
-              href={`/products?category=${category.id}`}
-              aria-label={`Browse ${category.label}`}
-              className={`hidden md:block group relative overflow-hidden aspect-square lg:aspect-[4/3] focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
-                }`}
-              style={{ transitionDelay: `${index * 150}ms` }}
-            >
-              {category.image ? (
-                <Image
-                  src={category.image}
-                  alt={category.alt}
-                  fill
-                  priority={index === 0}
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-[2000ms] ease-out group-hover:scale-110"
-                />
-              ) : (
-                <div className="absolute inset-0 bg-white" />
-              )}
-              <div className="absolute inset-0 bg-black/30 group-hover:bg-brand-900/40 transition-colors duration-500 motion-reduce:transition-none" />
-
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="relative overflow-hidden py-2">
-                  <h3 className="font-serif font-normal text-3xl md:text-4xl lg:text-5xl text-white tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
-                    {category.label}
-                  </h3>
-                  <span className="absolute bottom-0 left-1/2 w-0 h-[1px] bg-cream transition-all duration-500 ease-out group-hover:w-full group-hover:left-0" />
-                </div>
-              </div>
-            </Link>
-
-            <div
-              className={`hidden md:flex py-6 md:py-8 justify-center items-center transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-                }`}
-              style={{ transitionDelay: `${index * 150}ms` }}
-            >
-              <Link href={`/products?category=${category.id}`} className="font-sans font-bold text-xs tracking-[0.2em] uppercase text-ink-400 hover:text-brand-600 transition-colors duration-300">
-                {category.label}
-              </Link>
-            </div>
           </div>
         ))}
       </div>
 
       {/* Pagination Dots (Mobile Only) */}
-      <div className="flex justify-center items-center gap-2 mt-2 pb-2 md:hidden">
+      <div className="flex justify-center items-center gap-1 mt-1 pb-3 md:hidden">
         {categories.map((_, index) => (
           <button
             key={index}
@@ -240,10 +200,12 @@ export default function CategorySection() {
                 currentIndexRef.current = index;
               }
             }}
-            className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${activeIndex === index ? 'bg-brand-300 w-4' : 'bg-brand-100/80'
-              }`}
+            className="h-8 min-w-8 px-1.5 flex items-center justify-center"
             aria-label={`Go to slide ${index + 1}`}
-          />
+            aria-current={activeIndex === index ? 'true' : undefined}
+          >
+            <span className={`block h-2.5 rounded-full transition-all duration-300 ${activeIndex === index ? 'bg-brand-600 w-5' : 'bg-brand-200 w-2.5'}`} />
+          </button>
         ))}
       </div>
     </section>

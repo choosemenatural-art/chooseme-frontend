@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE } from "../../lib/api";
 import { useState } from "react";
 import axios from "axios";
 import { useRouter } from "next/navigation";
@@ -26,9 +27,7 @@ function GoogleAuthButtonConfigured({ mode = "signin" }: GoogleAuthButtonProps) 
   // Dynamically import useGoogleLogin only when configured
   const { useGoogleLogin } = require("@react-oauth/google");
 
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL
-    ? process.env.NEXT_PUBLIC_API_URL.replace("/api", "")
-    : "http://localhost:5000";
+  const baseUrl = API_BASE;
 
   const googleLogin = useGoogleLogin({
     flow: "implicit",

@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { PRODUCTS_PATH, loadCached } from "../../lib/api";
+import { PRODUCTS_PATH, loadCached, BACKEND_ORIGIN, warnFetchFailed } from "../../lib/api";
 import { Search, User, ShoppingBag, X, Menu, LogOut } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -33,7 +33,7 @@ export default function Navbar() {
           setAllProducts(data.data);
         }
       }).catch((err) => {
-        console.error("Failed to fetch products for search ", err);
+        warnFetchFailed("search products", err);
       });
     }
   }, [wantsProducts, allProducts.length]);
@@ -56,7 +56,7 @@ export default function Navbar() {
   const getImageUrl = (url: string) => {
     if (!url) return null;
     if (url.startsWith('/uploads/')) {
-      const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+      const BASE_URL = BACKEND_ORIGIN;
       return `${BASE_URL}${url}`;
     }
     return url;
@@ -155,11 +155,11 @@ export default function Navbar() {
 
       {/* ── Logo (Center on Mobile, Left on Desktop) ── */}
       <div className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 flex items-center z-10">
-        <Link href="/" className="flex-shrink-0" aria-label="CHOOSEME home">
+        <Link href="/" className="flex-shrink-0" aria-label="Choose Me Natural home">
           <div className="relative w-48 sm:w-56 md:w-64 lg:w-80 h-16 lg:h-20">
             <Image
               src="/logo-transparent.png"
-              alt="CHOOSEME Logo"
+              alt="Choose Me Natural"
               fill
               sizes="(max-width: 640px) 192px, (max-width: 768px) 224px, (max-width: 1024px) 256px, 320px"
               className="object-contain md:object-left object-center"

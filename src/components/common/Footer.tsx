@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Phone, Mail, Heart } from "lucide-react";
+import { MapPin, Phone, Mail } from "lucide-react";
 
 // Lucide removed brand icons from their core package, so we define them here:
 const Instagram = (props: any) => (
@@ -16,22 +16,34 @@ const Instagram = (props: any) => (
 const contacts = [
   {
     icon: MapPin,
-    label: "VISIT US",
+    label: "Visit us",
     value: "Chooseme Sajin Land, Kadakkavoor\nThiruvanathapuram, Kerala",
     href: "https://maps.google.com",
   },
   {
     icon: Phone,
-    label: "CALL US",
+    label: "Call us",
     value: "+91 7510638367",
     href: "tel:+917510638367",
   },
   {
     icon: Mail,
-    label: "EMAIL DIRECTLY",
+    label: "Email",
     value: "choosemenatural@gmail.com",
     href: "mailto:choosemenatural@gmail.com",
   },
+];
+
+const quickLinks = [
+  { label: "Home", href: "/" },
+  { label: "Shop All", href: "/products" },
+  { label: "My Cart", href: "/cart" },
+  { label: "My Account", href: "/profile" },
+];
+
+const legalLinks = [
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms & Conditions", href: "/terms-and-conditions" },
 ];
 
 const socials = [
@@ -40,11 +52,11 @@ const socials = [
 
 function ColumnTitle({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-6">
-      <h3 className="font-sans font-bold text-sm tracking-[0.15em] uppercase text-ink-900">
+    <div className="mb-3">
+      <h3 className="font-sans font-semibold text-xs tracking-[0.2em] uppercase text-brand-800">
         {children}
       </h3>
-      <div className="w-8 h-1 bg-brand-500 rounded-full mt-2" />
+      <div className="w-8 h-0.5 bg-brand-500 rounded-full mt-2" />
     </div>
   );
 }
@@ -53,28 +65,28 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-cream w-full border-t border-ink-200">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 pt-8 md:pt-12 pb-8">
-        {/* Footer Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-12 lg:gap-16">
+    <footer className="mt-auto bg-parchment w-full border-t border-ink-200">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-8 md:pt-10 pb-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-x-8 gap-y-6 lg:gap-x-12">
 
-          {/* Column 1 — Brand */}
-          <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center mb-6" aria-label="CHOOSEME brand logo">
-              <div className="relative w-52 h-28">
+          {/* Brand */}
+          <div className="sm:col-span-2 md:col-span-5 flex flex-col items-start">
+            <Link href="/" className="inline-block mb-2" aria-label="Choose Me Natural home">
+              <div className="relative w-[72px] h-[62px] sm:w-[84px] sm:h-[72px]">
                 <Image
                   src="/logo-transparent.png"
-                  alt="CHOOSEME Logo"
+                  alt="Choose Me Natural"
                   fill
-                  sizes="(max-width: 640px) 208px, 208px"
+                  sizes="84px"
                   className="object-contain object-left"
                 />
               </div>
             </Link>
-            <p className="font-sans font-normal text-base text-ink-500 leading-relaxed mb-8 max-w-sm">
-              Natural care, thoughtfully made. Our products are crafted with pure ingredients to turn your everyday routine into a refreshing ritual.
+            <p className="font-serif text-lg text-ink-900 mb-3 sm:mb-1">Pure botanicals, thoughtfully made.</p>
+            <p className="hidden sm:block font-sans text-sm text-ink-600 leading-relaxed mb-3 max-w-sm">
+              Natural care crafted with pure ingredients to turn your everyday routine into a refreshing ritual.
             </p>
-            <div className="flex gap-3 flex-wrap">
+            <div className="flex gap-3">
               {socials.map(({ icon: Icon, label, href }) => (
                 <a
                   key={label}
@@ -82,34 +94,48 @@ export default function Footer() {
                   aria-label={label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full border border-ink-300 flex items-center justify-center text-ink-500 hover:border-brand-500 hover:text-brand-500 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
+                  className="w-11 h-11 rounded-full border border-ink-300 flex items-center justify-center text-brand-700 hover:border-brand-600 hover:bg-brand-600 hover:text-white transition-colors duration-300"
                 >
-                  <Icon size={16} strokeWidth={2} />
+                  <Icon width={18} height={18} strokeWidth={2} />
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Column 2 — Get In Touch */}
-          <div className="lg:col-span-4 lg:col-start-9">
-            <ColumnTitle>GET IN TOUCH</ColumnTitle>
-            <ul className="space-y-6">
+          {/* Quick links */}
+          <nav aria-label="Footer" className="md:col-span-3">
+            <ColumnTitle>Quick Links</ColumnTitle>
+            <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-6 -my-1">
+              {quickLinks.map(({ label, href }) => (
+                <li key={href}>
+                  <Link href={href} className="inline-flex min-h-8 items-center font-sans text-sm text-ink-700 hover:text-brand-600 transition-colors">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Contact */}
+          <div className="md:col-span-4">
+            <ColumnTitle>Get In Touch</ColumnTitle>
+            <ul className="space-y-2 sm:space-y-2.5">
               {contacts.map(({ icon: Icon, label, value, href }) => (
                 <li key={label}>
                   <a
                     href={href}
                     rel="noopener noreferrer"
                     aria-label={`${label}: ${value}`}
-                    className="flex items-start gap-4 group"
+                    className="flex items-center sm:items-start gap-3 group"
                   >
-                    <div className="w-11 h-11 rounded-xl bg-brand-50 group-hover:bg-brand-100 flex items-center justify-center flex-shrink-0 transition-colors duration-200">
-                      <Icon size={18} className="text-brand-500" aria-hidden="true" />
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-brand-50 group-hover:bg-brand-100 flex items-center justify-center flex-shrink-0 transition-colors duration-200">
+                      <Icon size={16} className="text-brand-600" aria-hidden="true" />
                     </div>
-                    <div>
-                      <p className="font-sans font-semibold text-xs tracking-[0.15em] uppercase text-ink-500 mb-1">
+                    <div className="min-w-0">
+                      <p className="font-sans font-semibold text-[11px] tracking-[0.18em] uppercase text-ink-500 hidden sm:block">
                         {label}
                       </p>
-                      <p className="font-sans font-medium text-sm text-ink-900 whitespace-pre-line leading-relaxed">
+                      <p className="font-sans font-medium text-sm text-ink-900 whitespace-pre-line leading-snug break-words group-hover:text-brand-700 transition-colors">
                         {value}
                       </p>
                     </div>
@@ -120,28 +146,20 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-16 pt-8 border-t border-ink-200 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="font-sans font-normal text-sm text-ink-500 flex items-center gap-1.5">
-            © {year} CHOOSEME. Crafted with{" "}
-            <Heart size={14} className="text-brand-500 fill-brand-500 inline" />{" "}
-            for you.
+        {/* Bottom bar */}
+        <div className="mt-6 pt-3 border-t border-ink-300/60 flex flex-col-reverse md:flex-row items-center justify-between gap-0.5 md:gap-3 text-center">
+          <p className="font-sans text-[13px] sm:text-sm text-ink-500">
+            © {year} Choose Me Natural. All rights reserved.
           </p>
-          <div className="flex items-center gap-2 flex-wrap justify-center">
-            {["Privacy Policy", "Terms & Conditions"].map((item, i, arr) => (
-              <span key={item} className="flex items-center gap-2">
-                <Link
-                  href={item === "Privacy Policy" ? "/privacy-policy" : "/terms-and-conditions"}
-                  className="font-sans font-normal text-sm text-ink-500 hover:text-ink-700 transition-colors duration-200"
-                >
-                  {item}
+          <ul className="flex items-center gap-x-5 gap-y-1 flex-wrap justify-center">
+            {legalLinks.map(({ label, href }) => (
+              <li key={href}>
+                <Link href={href} className="inline-flex min-h-8 items-center font-sans text-sm text-ink-500 hover:text-brand-700 transition-colors">
+                  {label}
                 </Link>
-                {i < arr.length - 1 && (
-                  <span className="text-ink-300 select-none">•</span>
-                )}
-              </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </footer>

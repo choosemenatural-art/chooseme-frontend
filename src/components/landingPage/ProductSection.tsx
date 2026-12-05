@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { PRODUCTS_PATH, loadCached } from "../../lib/api";
+import { PRODUCTS_PATH, loadCached, warnFetchFailed } from "../../lib/api";
 import { useCart } from "../../context/CartContext";
 
 interface Product {
@@ -20,6 +20,12 @@ interface Product {
 }
 
 const DEFAULT_PRODUCTS: Product[] = [];
+
+// Column widths for a centred flex-wrap grid (gap-3 = 0.75rem, md:gap-6 = 1.5rem):
+// 2 / 3 / 4 columns. Unlike CSS grid, a short last row or a single product is
+// centred instead of left-aligned.
+const ITEM_WIDTH =
+  "w-[calc((100%-0.75rem)/2)] md:w-[calc((100%-3rem)/3)] lg:w-[calc((100%-4.5rem)/4)]";
 
 
 function ProductCard({ product, isVisible, index }: { product: Product; isVisible: boolean; index: number }) {
@@ -51,7 +57,7 @@ function ProductCard({ product, isVisible, index }: { product: Product; isVisibl
 
   return (
     <article
-      className={`bg-cream rounded-2xl overflow-hidden border border-ink-100 hover:shadow-lg transition-all duration-300 group flex flex-col h-full motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+      className={`min-w-0 bg-white rounded-2xl overflow-hidden border border-ink-200/70 hover:shadow-lg hover:shadow-brand-950/5 transition-all duration-300 group flex flex-col h-full motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
         }`}
       style={{ transitionDelay: `${index * 100}ms` }}
     >
@@ -80,13 +86,13 @@ function ProductCard({ product, isVisible, index }: { product: Product; isVisibl
         </div>
 
         {/* Content Area */}
-        <div className="px-4 pt-4 pb-3 flex flex-col flex-grow">
-          <h3 className="font-sans font-bold text-sm md:text-lg text-ink-900 leading-tight text-center mb-2 md:mb-3 line-clamp-2">
+        <div className="px-3 sm:px-4 pt-4 pb-3 flex flex-col flex-grow">
+          <h3 className="font-sans font-semibold text-sm md:text-base lg:text-lg text-ink-900 leading-snug text-center mb-2 md:mb-3 line-clamp-2 break-words">
             {product.name}
           </h3>
 
           <div className="flex items-center justify-center gap-1.5 md:gap-2 mb-2">
-            <span className="font-sans font-bold text-lg md:text-2xl text-ink-900">
+            <span className="font-sans font-bold text-lg md:text-2xl text-brand-800 tabular-nums">
               {product.currency}{product.currentPrice}
             </span>
           </div>
@@ -96,13 +102,13 @@ function ProductCard({ product, isVisible, index }: { product: Product; isVisibl
           </p>
         </div>
       </Link>
-      <div className="px-4 pb-6">
+      <div className="px-3 sm:px-4 pb-5 sm:pb-6">
         <button
           onClick={handleAddToCart}
           aria-label={`Add ${product.name} to cart`}
-          className={`w-full text-white font-sans font-bold text-[10px] md:text-xs uppercase tracking-widest py-2 md:py-3 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 ${isAdded
-              ? "bg-brand-600 hover:bg-brand-700"
-              : "bg-ink-900 hover:bg-ink-800"
+          className={`w-full min-h-11 px-2 whitespace-nowrap text-white font-sans font-bold text-[10px] sm:text-[11px] md:text-xs uppercase tracking-wider md:tracking-widest rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 ${isAdded
+              ? "bg-brand-500 hover:bg-brand-600"
+              : "bg-brand-800 hover:bg-brand-900"
             }`}
         >
           {isAdded ? "ADDED TO CART" : "ADD TO CART"}
@@ -115,6 +121,7 @@ function ProductCard({ product, isVisible, index }: { product: Product; isVisibl
 export default function ProductSection() {
   const [isVisible, setIsVisible] = useState(false);
   const [products, setProducts] = useState<Product[]>(DEFAULT_PRODUCTS);
+  const [loaded, setLoaded] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -135,8 +142,10 @@ export default function ProductSection() {
           }));
           setProducts(mappedProds);
         }
+        setLoaded(true);
     }).catch((err) => {
-      console.error("Failed to fetch landing products", err);
+      warnFetchFailed("products", err);
+      setLoaded(true);
     });
   }, []);
 
@@ -163,27 +172,38 @@ export default function ProductSection() {
       {/* Section Header */}
       <div className="text-center px-6">
         <h2
-          className={`font-sans font-black text-3xl md:text-4xl lg:text-5xl tracking-[0.15em] uppercase text-ink-900 mb-4 transition-all duration-600 ease-out motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          className={`font-serif font-normal text-[clamp(2rem,5vw,3.5rem)] text-ink-900 mb-4 transition-all duration-600 ease-out motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
         >
-          OUR PRODUCTS
+          Our Products
         </h2>
         <div
-          className={`w-20 h-1 bg-ink-900 mx-auto mt-4 mb-8 md:mb-12 transition-transform duration-500 delay-200 origin-center motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "scale-x-100" : "scale-x-0"
+          className={`w-16 h-0.5 bg-brand-500 mx-auto mt-4 mb-8 md:mb-12 transition-transform duration-500 delay-200 origin-center motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "scale-x-100" : "scale-x-0"
             }`}
         />
       </div>
 
       {/* Product Grid */}
-      <div className="w-full px-4 md:px-8 lg:px-12">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-6 pb-4 md:pb-0">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
+        <div className="flex flex-wrap justify-center gap-3 md:gap-6 pb-4 md:pb-0">
+          {!loaded && products.length === 0 &&
+            Array.from({ length: 4 }, (_, i) => (
+              <div key={`skeleton-${i}`} aria-hidden="true" className={`${ITEM_WIDTH} ${i === 2 ? "hidden md:block" : i === 3 ? "hidden lg:block" : ""} rounded-2xl overflow-hidden border border-ink-200/70 bg-white`}>
+                <div className="aspect-square bg-parchment animate-pulse motion-reduce:animate-none" />
+                <div className="p-4 space-y-3">
+                  <div className="h-4 w-3/4 mx-auto rounded bg-ink-100" />
+                  <div className="h-5 w-1/3 mx-auto rounded bg-ink-100" />
+                  <div className="h-11 rounded-full bg-ink-100" />
+                </div>
+              </div>
+            ))}
           {products.map((product, index) => (
-            <ProductCard
+            <div
               key={product.id}
-              product={product}
-              isVisible={isVisible}
-              index={index}
-            />
+              className={products.length === 1 ? "w-full max-w-[18rem] md:max-w-none md:w-[calc((100%-3rem)/3)] lg:w-[calc((100%-4.5rem)/4)]" : ITEM_WIDTH}
+            >
+              <ProductCard product={product} isVisible={isVisible} index={index} />
+            </div>
           ))}
         </div>
       </div>
@@ -192,7 +212,7 @@ export default function ProductSection() {
       <div className="flex justify-center mt-8 md:mt-12 px-6">
         <Link
           href="/products"
-          className="border border-ink-900 text-ink-900 font-sans font-bold text-xs md:text-sm uppercase tracking-widest py-4 px-12 hover:bg-ink-900 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
+          className="rounded-full border border-brand-800 text-brand-800 font-sans font-bold text-xs md:text-sm uppercase tracking-widest py-4 px-10 sm:px-12 hover:bg-brand-800 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
         >
           VIEW ALL PRODUCTS
         </Link>
