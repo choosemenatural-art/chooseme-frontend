@@ -281,7 +281,7 @@ export default function ProfilePage() {
   if (loading) {
     return (
       <div className="flex-1 bg-cream flex items-center justify-center pt-20">
-        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-ink-900"></div>
+        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-brand-600"></div>
       </div>
     );
   }

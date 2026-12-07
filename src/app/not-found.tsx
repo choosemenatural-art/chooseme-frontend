@@ -31,7 +31,7 @@ export default function NotFound() {
         >
           <Link
             href="/"
-            className="inline-block px-8 py-3.5 rounded-full bg-ink-900 text-white font-sans font-semibold text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:bg-ink-800 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-ink-900 focus:ring-offset-2 shadow-lg shadow-black/10"
+            className="inline-block px-8 py-3.5 rounded-full bg-brand-600 text-white font-sans font-semibold text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:bg-brand-700 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 shadow-lg shadow-black/10"
           >
             Return to Home
           </Link>

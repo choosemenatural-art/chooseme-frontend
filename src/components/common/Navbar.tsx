@@ -132,21 +132,21 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 h-24 lg:h-28 px-6 lg:px-12 flex items-center justify-between border-b ${scrolled ? "bg-cream shadow-sm border-ink-200" : "bg-cream border-transparent"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 h-24 lg:h-28 px-6 lg:px-12 flex items-center justify-between border-b ${scrolled ? "bg-brand-900/95 backdrop-blur-md shadow-md shadow-black/30 border-brand-600" : "bg-brand-900 border-brand-600"
         }`}
     >
       {/* ── Mobile Menu Toggle & Profile (Left on Mobile) ── */}
       <div className="flex md:hidden flex-1 justify-start items-center gap-1 relative z-20 pointer-events-none">
         <button
           onClick={toggleMobileMenu}
-          className="p-2 -ml-2 text-ink-900 hover:text-brand-500 transition-colors duration-200 pointer-events-auto"
+          className="p-2 -ml-2 text-cream hover:text-brand-300 transition-colors duration-200 pointer-events-auto"
           aria-label="Toggle mobile menu"
         >
           {isMobileMenuOpen ? <X size={24} strokeWidth={2} /> : <Menu size={24} strokeWidth={2} />}
         </button>
         <Link
           href={isLoggedIn ? "/profile" : "/sign-in"}
-          className="p-2 text-ink-900 hover:text-brand-500 transition-colors duration-200 pointer-events-auto"
+          className="p-2 text-cream hover:text-brand-300 transition-colors duration-200 pointer-events-auto"
           aria-label="Account"
         >
           <User size={22} strokeWidth={2} />
@@ -155,14 +155,14 @@ export default function Navbar() {
 
       {/* ── Logo (Center on Mobile, Left on Desktop) ── */}
       <div className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 flex items-center z-10">
-        <Link href="/" className="flex-shrink-0" aria-label="Choose Me Natural home">
-          <div className="relative w-48 sm:w-56 md:w-64 lg:w-80 h-16 lg:h-20">
+        <Link href="/" className="flex-shrink-0 block p-1.5 rounded-2xl bg-cream shadow-md shadow-black/20" aria-label="Choose Me Natural home">
+          <div className="relative h-[3.25rem] lg:h-[4.25rem] aspect-[769/664]">
             <Image
               src="/logo-transparent.png"
               alt="Choose Me Natural"
               fill
-              sizes="(max-width: 640px) 192px, (max-width: 768px) 224px, (max-width: 1024px) 256px, 320px"
-              className="object-contain md:object-left object-center"
+              sizes="80px"
+              className="object-contain"
               priority
             />
           </div>
@@ -173,13 +173,13 @@ export default function Navbar() {
       <nav className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-8 lg:gap-12">
         <Link
           href="/"
-          className="font-sans font-black text-base tracking-[0.15em] uppercase text-ink-900 hover:text-brand-500 transition-colors duration-200"
+          className="font-sans font-black text-base tracking-[0.15em] uppercase text-cream hover:text-brand-300 transition-colors duration-200"
         >
           HOME
         </Link>
         <Link
           href="/products"
-          className="font-sans font-black text-base tracking-[0.15em] uppercase text-ink-900 hover:text-brand-500 transition-colors duration-200"
+          className="font-sans font-black text-base tracking-[0.15em] uppercase text-cream hover:text-brand-300 transition-colors duration-200"
         >
           SHOP
         </Link>
@@ -193,7 +193,7 @@ export default function Navbar() {
           {/* Search Trigger */}
           <button
             onClick={handleToggleSearch}
-            className="p-2 text-ink-900 hover:text-brand-500 transition-colors duration-200"
+            className="p-2 text-cream hover:text-brand-300 transition-colors duration-200"
             aria-label="Toggle search"
           >
             <Search size={22} strokeWidth={2} />
@@ -201,12 +201,12 @@ export default function Navbar() {
 
           <Link
             href="/cart"
-            className="relative p-2 flex items-center justify-center text-ink-900 hover:text-brand-500 transition-colors duration-200"
+            className="relative p-2 flex items-center justify-center text-cream hover:text-brand-300 transition-colors duration-200"
             aria-label="Cart"
           >
             <ShoppingBag size={22} strokeWidth={2} />
             {cartCount > 0 && (
-              <span className="absolute top-0 right-0 w-4 h-4 bg-brand-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center border border-cream">
+              <span className="absolute top-0 right-0 w-4 h-4 bg-cream text-brand-900 text-[9px] font-bold rounded-full flex items-center justify-center border border-brand-900">
                 {cartCount}
               </span>
             )}
@@ -228,11 +228,11 @@ export default function Navbar() {
                 onBlur={() => setIsDesktopSearchFocused(false)}
                 placeholder="Search products..."
                 aria-label="Search products"
-                className="w-full bg-cream border border-ink-200 rounded-full pl-5 pr-11 py-2.5 text-ink-900 placeholder:text-ink-400 focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 transition-all duration-300 text-[15px]"
+                className="w-full bg-white/10 border border-white/20 rounded-full pl-5 pr-11 py-2.5 text-cream placeholder:text-cream/60 focus:outline-none focus:border-brand-300 focus:ring-4 focus:ring-brand-300/20 transition-all duration-300 text-[15px]"
               />
               <button
                 type="submit"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 hover:text-brand-500 transition-colors duration-200"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-cream/70 hover:text-white transition-colors duration-200"
                 aria-label="Submit search"
               >
                 <Search size={20} strokeWidth={2} />
@@ -267,7 +267,7 @@ export default function Navbar() {
                                 <p className="font-bold text-sm text-ink-900 truncate">{p.name}</p>
                                 <p className="text-xs text-ink-500 truncate">{p.category}</p>
                               </div>
-                              <span className="text-xs font-bold text-brand-500 shrink-0">₹{p.variants?.[0]?.price}</span>
+                              <span className="text-xs font-bold text-brand-600 shrink-0">₹{p.variants?.[0]?.price}</span>
                             </button>
                           </li>
                         );
@@ -292,7 +292,7 @@ export default function Navbar() {
           {/* Search toggle (tablet only, opens the drop-down search) */}
           <button
             onClick={handleToggleSearch}
-            className="lg:hidden flex items-center text-ink-900 hover:text-brand-500 transition-colors duration-200"
+            className="lg:hidden flex items-center text-cream hover:text-brand-300 transition-colors duration-200"
             aria-label="Toggle search"
           >
             {isSearchOpen ? <X size={24} strokeWidth={2} /> : <Search size={24} strokeWidth={2} />}
@@ -301,12 +301,12 @@ export default function Navbar() {
           {/* Cart Icon */}
           <Link
             href="/cart"
-            className="relative w-10 h-10 flex items-center justify-center text-ink-900 hover:text-brand-500 transition-colors duration-200"
+            className="relative w-10 h-10 flex items-center justify-center text-cream hover:text-brand-300 transition-colors duration-200"
             aria-label="Cart"
           >
             <ShoppingBag size={24} strokeWidth={2} className="w-6 h-6" />
             {cartCount > 0 && (
-              <span className="absolute top-1 right-1 w-5 h-5 bg-brand-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border border-cream">
+              <span className="absolute top-1 right-1 w-5 h-5 bg-cream text-brand-900 text-[10px] font-bold rounded-full flex items-center justify-center border border-brand-900">
                 {cartCount}
               </span>
             )}
@@ -315,7 +315,7 @@ export default function Navbar() {
           {/* Account Icon */}
           <Link
             href="/profile"
-            className="w-10 h-10 flex items-center justify-center text-ink-900 hover:text-brand-500 transition-colors duration-200"
+            className="w-10 h-10 flex items-center justify-center text-cream hover:text-brand-300 transition-colors duration-200"
             aria-label="Account"
           >
             <User size={24} strokeWidth={2} className="w-6 h-6" />
@@ -325,7 +325,7 @@ export default function Navbar() {
           {isLoggedIn && (
             <button
               onClick={handleLogout}
-              className="w-10 h-10 flex items-center justify-center text-ink-900 hover:text-red-500 transition-colors duration-200"
+              className="w-10 h-10 flex items-center justify-center text-cream hover:text-red-300 transition-colors duration-200"
               aria-label="Log out"
             >
               <LogOut size={20} strokeWidth={2} className="w-5 h-5" />
@@ -341,7 +341,7 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="absolute top-24 left-0 right-0 bg-cream border-b border-ink-200 px-6 py-4 lg:hidden shadow-lg z-40"
+            className="absolute top-24 left-0 right-0 bg-brand-900 border-b border-brand-600 px-6 py-4 lg:hidden shadow-lg z-40"
           >
             <form onSubmit={handleSearch} className="flex items-center gap-3">
               <div className="relative flex-1">
@@ -351,11 +351,11 @@ export default function Navbar() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search products..."
-                  className="w-full bg-ink-50 border-2 border-brand-500 rounded-full pl-5 pr-12 py-2.5 text-ink-900 focus:outline-none"
+                  className="w-full bg-white/10 border-2 border-brand-300 rounded-full pl-5 pr-12 py-2.5 text-cream placeholder:text-cream/60 focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-400 hover:text-brand-500 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-cream/70 hover:text-white transition-colors"
                   aria-label="Submit search"
                 >
                   <Search size={20} strokeWidth={2} />
@@ -364,7 +364,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsSearchOpen(false)}
-                className="text-ink-500 p-2"
+                className="text-cream/70 hover:text-white p-2"
               >
                 <X size={24} />
               </button>
@@ -395,7 +395,7 @@ export default function Navbar() {
                                 <p className="font-bold text-sm text-ink-900 truncate">{p.name}</p>
                                 <p className="text-xs text-ink-500">{p.category}</p>
                               </div>
-                              <span className="text-xs font-bold text-brand-500 shrink-0">₹{p.variants?.[0]?.price}</span>
+                              <span className="text-xs font-bold text-brand-600 shrink-0">₹{p.variants?.[0]?.price}</span>
                             </button>
                           </li>
                         );
@@ -426,20 +426,20 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="absolute top-24 left-0 right-0 bg-cream border-b border-ink-200 shadow-lg z-30 md:hidden overflow-hidden"
+            className="absolute top-24 left-0 right-0 bg-brand-900 border-b border-brand-600 shadow-lg z-30 md:hidden overflow-hidden"
           >
             <nav className="flex flex-col px-6 py-4 gap-2">
               <Link
                 href="/"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="font-sans font-bold text-base tracking-[0.15em] uppercase text-ink-900 hover:text-brand-500 transition-colors py-3 border-b border-ink-100"
+                className="font-sans font-bold text-base tracking-[0.15em] uppercase text-cream hover:text-brand-300 transition-colors py-3 border-b border-white/10"
               >
                 HOME
               </Link>
               <Link
                 href="/products"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="font-sans font-bold text-base tracking-[0.15em] uppercase text-ink-900 hover:text-brand-500 transition-colors py-3"
+                className="font-sans font-bold text-base tracking-[0.15em] uppercase text-cream hover:text-brand-300 transition-colors py-3"
               >
                 SHOP
               </Link>

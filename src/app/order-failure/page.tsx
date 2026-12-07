@@ -15,13 +15,13 @@ export default function OrderFailurePage() {
         <div className="flex flex-col gap-3">
           <Link 
             href="/checkout"
-            className="w-full bg-brand-950 text-white font-bold text-sm tracking-widest uppercase py-4 rounded-xl hover:bg-brand-900 transition-colors focus:outline-none focus:ring-2 focus:ring-ink-400 focus:ring-offset-2"
+            className="w-full bg-brand-600 text-white font-bold text-sm tracking-widest uppercase py-4 rounded-xl hover:bg-brand-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
           >
             Try Again
           </Link>
           <Link 
             href="/products"
-            className="w-full bg-cream text-ink-900 font-bold text-sm tracking-widest uppercase py-4 rounded-xl border-2 border-ink-200 hover:border-ink-900 transition-colors focus:outline-none focus:ring-2 focus:ring-ink-400 focus:ring-offset-2"
+            className="w-full bg-cream text-ink-900 font-bold text-sm tracking-widest uppercase py-4 rounded-xl border-2 border-ink-200 hover:border-ink-900 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
           >
             Continue Shopping
           </Link>

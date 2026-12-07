@@ -122,7 +122,7 @@ export default function CategorySection() {
           THE COLLECTION
         </p>
         <h2
-          className={`font-serif font-normal text-[clamp(2.25rem,6vw,4.5rem)] text-ink-900 leading-tight mb-3 md:mb-6 transition-all duration-700 delay-100 ease-[cubic-bezier(0.25,0.1,0.25,1)] motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          className={`font-serif font-normal text-[clamp(2.25rem,6vw,4.5rem)] text-ink-950 leading-tight mb-3 md:mb-6 transition-all duration-700 delay-100 ease-[cubic-bezier(0.25,0.1,0.25,1)] motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
         >
           Find Your Favourite
@@ -161,7 +161,7 @@ export default function CategorySection() {
             <Link
               href={`/products?category=${category.id}`}
               aria-label={`Browse ${category.label}`}
-              className="group block max-w-[22rem] md:max-w-none mx-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+              className="group block max-w-[22rem] md:max-w-none mx-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
             >
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[2.5rem] md:rounded-none shadow-xl shadow-black/10 md:shadow-none bg-parchment">
                 {category.image && (
@@ -176,7 +176,7 @@ export default function CategorySection() {
                 )}
               </div>
               <div className="pt-4 pb-1 md:pt-4 md:pb-2 text-center">
-                <span className="font-sans font-bold text-xs tracking-[0.2em] uppercase text-ink-600 group-hover:text-brand-600 transition-colors duration-300 px-2">
+                <span className="font-sans font-bold text-xs tracking-[0.2em] uppercase text-ink-900 group-hover:text-brand-600 transition-colors duration-300 px-2">
                   {category.label}
                 </span>
               </div>
@@ -204,7 +204,7 @@ export default function CategorySection() {
             aria-label={`Go to slide ${index + 1}`}
             aria-current={activeIndex === index ? 'true' : undefined}
           >
-            <span className={`block h-2.5 rounded-full transition-all duration-300 ${activeIndex === index ? 'bg-brand-600 w-5' : 'bg-brand-200 w-2.5'}`} />
+            <span className={`block h-2.5 rounded-full transition-all duration-300 ${activeIndex === index ? 'bg-brand-600 w-5' : 'bg-ink-200 w-2.5'}`} />
           </button>
         ))}
       </div>

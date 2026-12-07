@@ -115,7 +115,7 @@ function GoogleButtonUI({
         type="button"
         onClick={onClick}
         disabled={loading || disabled}
-        className="group relative w-full flex items-center justify-center gap-3 bg-cream border-2 border-ink-200 rounded-xl py-4 px-6 
+        className="group relative w-full flex items-center justify-center gap-3 bg-white border-2 border-ink-200 rounded-xl py-4 px-6 
           hover:border-ink-300 hover:bg-ink-50 hover:shadow-lg hover:shadow-ink-100/50
           active:scale-[0.98] 
           transition-all duration-300 ease-out

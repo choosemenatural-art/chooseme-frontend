@@ -1,41 +1,42 @@
 @import "tailwindcss";
 
 /*
- * Choose Me Natural design tokens: sampled from the CM monogram
- * (bright emerald #0fa046 → deep forest #052413). Keep this block identical
- * in chooseme-frontend and chooseme-admin globals.css.
+ * Choose Me Natural design tokens: Leaf Green + Logo Black + Light Cream.
+ * Brand green is the leaf green of the CM logo mark;
+ * ink is the logo's green-tinted charcoal. Single light theme, no dark mode.
  * `static` emits every variable so inline styles can use var(--color-*).
  */
 @theme static {
-  /* Botanical emerald: primary brand, the logo's leaf/"M" gradient */
-  --color-brand-50: #eef6ef;  /* botanical mist: hover, subtle badges */
-  --color-brand-100: #d8ebdb; /* aloe sage: active pills, icon tiles */
-  --color-brand-200: #b2d6b9;
-  --color-brand-300: #7fba8b;
-  --color-brand-400: #3f9a57;
-  --color-brand-500: #158a43;
-  --color-brand-600: #0f7638;
-  --color-brand-700: #0c602f;
-  --color-brand-800: #0b4d27;
-  --color-brand-900: #093c20;
-  --color-brand-950: #052413;
+  /* Leaf green: sampled from the CM logo mark (bright curve #00a848,
+     mid leaf #008a3a, deep script #022402, highlight #6dc499) */
+  --color-brand-50: #f2f6f3;  /* botanical ivory: product & filter surfaces */
+  --color-brand-100: #e9f0eb; /* pale leaf: summary panels, image wells */
+  --color-brand-200: #d3e2d8; /* leaf line: borders on botanical surfaces */
+  --color-brand-300: #6dc499; /* logo highlight */
+  --color-brand-400: #00a848; /* logo bright curve */
+  --color-brand-500: #00893a; /* logo leaf green: accents, focus, rules */
+  --color-brand-600: #0b6e33; /* leaf green: primary buttons, green text (6.0:1 on cream) */
+  --color-brand-700: #085a29;
+  --color-brand-800: #073419; /* deep leaf green: intro screen */
+  --color-brand-900: #052411; /* deepest leaf green: navbar, footer */
+  --color-brand-950: #031a0c;
 
-  /* Forest ink: warm olive neutrals for text, borders, surfaces */
-  --color-ink-50: #f8f6f0;
-  --color-ink-100: #efece3;
-  --color-ink-200: #e1ddd0;
-  --color-ink-300: #c8c4b3;
-  --color-ink-400: #9a9a87;
-  --color-ink-500: #6e7262;
-  --color-ink-600: #545a4b;
-  --color-ink-700: #3d4538;
-  --color-ink-800: #283127;
-  --color-ink-900: #18221a;
-  --color-ink-950: #0d150f;
+  /* Logo black: green-tinted charcoal neutrals for text, borders, surfaces */
+  --color-ink-50: #f3f1ea;
+  --color-ink-100: #ebe7dc;
+  --color-ink-200: #ddd8ca; /* hairline dividers */
+  --color-ink-300: #bfc2b8;
+  --color-ink-400: #6b736d; /* muted text/placeholder: 4.6:1 on cream */
+  --color-ink-500: #565e58;
+  --color-ink-600: #434a45;
+  --color-ink-700: #323833;
+  --color-ink-800: #232824;
+  --color-ink-900: #181c19;
+  --color-ink-950: #0d120f; /* logo black */
 
-  /* Organic ivory canvas */
-  --color-cream: #f6efe2;
-  --color-parchment: #ede4d3;
+  /* Warm ivory canvas */
+  --color-cream: #faf8f2;
+  --color-parchment: #f3f0e7;
 
   /* Status colours: Tailwind's red/amber remapped to terracotta/ochre so
      every existing red-* / amber-* class follows the brand automatically. */
@@ -96,7 +97,7 @@ h1, h2, h3 {
 
 ::selection {
   background: var(--color-brand-100);
-  color: var(--color-brand-900);
+  color: var(--color-ink-950);
 }
 
 :focus-visible {

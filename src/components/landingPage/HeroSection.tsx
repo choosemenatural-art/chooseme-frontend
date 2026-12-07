@@ -7,10 +7,9 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { BACKEND_ORIGIN, BANNERS_PATH, loadCached, warnFetchFailed } from "../../lib/api";
 
-// Show the branded preloader at most once per browser session.
-const PRELOADER_KEY = "chooseme_preloader_seen";
-const PRELOADER_MAX_MS = 1200;
-let preloaderSeen = false;
+// Branded intro: shown every time the home page mounts (first load and
+// client-side navigations back to "/"), long enough to read the brand.
+const PRELOADER_MAX_MS = 1500;
 
 interface IBanner {
   _id: string;
@@ -34,8 +33,7 @@ export default function HeroSection() {
   // No static fallback: the hero stays plain white until real banners load.
   const [allSlides, setAllSlides] = useState<ISlide[]>([]);
   const [currentSlide, setCurrentSlide] = useState(0);
-  // Client-side navigations back to "/" skip the preloader entirely.
-  const [isLoading, setIsLoading] = useState(() => !preloaderSeen);
+  const [isLoading, setIsLoading] = useState(true);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
 
@@ -71,26 +69,8 @@ export default function HeroSection() {
     });
   }, []);
 
-  // Preloader: skipped on repeat views in this session; otherwise hidden as soon
-  // as the first banner image loads, or after PRELOADER_MAX_MS at the latest.
-  const hidePreloader = () => {
-    preloaderSeen = true;
-    try {
-      sessionStorage.setItem(PRELOADER_KEY, "1");
-    } catch {}
-    setIsLoading(false);
-  };
-
   useEffect(() => {
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(PRELOADER_KEY) === "1";
-    } catch {}
-    if (seen) {
-      setIsLoading(false);
-      return;
-    }
-    const timer = setTimeout(hidePreloader, PRELOADER_MAX_MS);
+    const timer = setTimeout(() => setIsLoading(false), PRELOADER_MAX_MS);
     return () => clearTimeout(timer);
   }, []);
 
@@ -152,7 +132,7 @@ export default function HeroSection() {
       // height); on tablet/desktop the height is capped at 47vw (a 1920x900
       // image), so wide 16:9 art only loses thin top/bottom background strips,
       // never its sides. Slides share one grid cell so they can cross-fade.
-      className={`relative w-full mt-24 lg:mt-28 grid overflow-hidden bg-cream touch-pan-y ${finalSlides.length === 0 ? "min-h-[60vh] md:min-h-[47vw]" : ""}`}
+      className={`relative w-full mt-24 lg:mt-28 grid overflow-hidden bg-parchment touch-pan-y ${finalSlides.length === 0 ? "min-h-[60vh] md:min-h-[47vw]" : ""}`}
       aria-label="Hero section"
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
@@ -166,22 +146,24 @@ export default function HeroSection() {
             aria-hidden="true"
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.45, ease: "easeOut" }}
-            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-cream px-6 pointer-events-none"
+            transition={{ duration: 0.6, ease: "easeInOut" }}
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-brand-800 px-6 pointer-events-none"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-16 h-16 sm:w-20 sm:h-20 mb-5"
+              className="mb-5 p-2.5 rounded-2xl bg-cream shadow-lg shadow-black/20"
             >
-              <Image src="/logo-mark.png" alt="" fill priority sizes="80px" className="object-contain" />
+              <div className="relative w-16 h-16 sm:w-20 sm:h-20">
+                <Image src="/logo-mark.png" alt="" fill priority sizes="80px" className="object-contain" />
+              </div>
             </motion.div>
             <motion.p
               initial={{ opacity: 0, y: 12, letterSpacing: "0.32em" }}
               animate={{ opacity: 1, y: 0, letterSpacing: "0.18em" }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-              className="font-serif text-brand-900 text-[clamp(1.75rem,7vw,3.75rem)] uppercase leading-none text-center"
+              className="font-serif text-cream text-[clamp(1.75rem,7vw,3.75rem)] uppercase leading-none text-center"
             >
               Choose Me
             </motion.p>
@@ -189,16 +171,16 @@ export default function HeroSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="mt-3 font-sans font-semibold text-[11px] sm:text-xs tracking-[0.5em] uppercase text-brand-600"
+              className="mt-3 font-sans font-semibold text-[11px] sm:text-xs tracking-[0.5em] uppercase text-brand-300"
             >
               Natural
             </motion.p>
-            <div className="mt-8 w-40 sm:w-56 h-px bg-brand-100 overflow-hidden">
+            <div className="mt-8 w-40 sm:w-56 h-px bg-cream/20 overflow-hidden">
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ duration: PRELOADER_MAX_MS / 1000, ease: "easeInOut" }}
-                className="h-full w-full origin-left bg-brand-500"
+                className="h-full w-full origin-left bg-brand-400"
               />
             </div>
           </motion.div>
@@ -231,7 +213,6 @@ export default function HeroSection() {
                 priority={index === 0}
                 sizes="100vw"
                 className="w-full h-auto md:max-h-[47vw] object-cover object-center"
-                onLoad={index === 0 && isLoading ? hidePreloader : undefined}
                 unoptimized={slide.image.startsWith("http://localhost")}
               />
 
@@ -245,14 +226,14 @@ export default function HeroSection() {
 
                 {/* Headline (optional) */}
                 {slide.headline && (
-                  <h1 className="mb-3 md:mb-5 max-w-5xl text-white font-serif font-normal text-[clamp(2rem,7vw,5.5rem)] leading-[1.05] tracking-[0.08em] uppercase [text-shadow:0_2px_24px_rgb(5_36_19/0.35)] pointer-events-auto">
+                  <h1 className="mb-3 md:mb-5 max-w-5xl text-white font-serif font-normal text-[clamp(2rem,7vw,5.5rem)] leading-[1.05] tracking-[0.08em] uppercase [text-shadow:0_2px_24px_rgb(20_23_21/0.35)] pointer-events-auto">
                     {slide.headline}
                   </h1>
                 )}
 
                 {/* Subheadline (optional) */}
                 {slide.subheadline && (
-                  <p className="text-white/95 max-w-xl font-sans font-normal text-[clamp(0.95rem,2.2vw,1.25rem)] leading-relaxed tracking-wide [text-shadow:0_1px_12px_rgb(5_36_19/0.4)] pointer-events-auto">
+                  <p className="text-white/95 max-w-xl font-sans font-normal text-[clamp(0.95rem,2.2vw,1.25rem)] leading-relaxed tracking-wide [text-shadow:0_1px_12px_rgb(20_23_21/0.4)] pointer-events-auto">
                     {slide.subheadline}
                   </p>
                 )}

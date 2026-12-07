@@ -248,7 +248,7 @@ export default function CheckoutPage() {
           contact: currentUser.phone || ""
         },
         theme: {
-          color: "#0b4d27" // brand-800; Razorpay needs a literal hex
+          color: "#073419" // brand-800; Razorpay needs a literal hex
         }
       };
 
@@ -409,7 +409,7 @@ export default function CheckoutPage() {
 
             <button
               onClick={handleCheckout}
-              className="w-full bg-brand-950 text-white font-bold text-base py-4 sm:py-5 rounded-xl hover:bg-brand-900 transition-colors focus:outline-none focus:ring-2 focus:ring-ink-400 focus:ring-offset-2 mb-4"
+              className="w-full bg-brand-600 text-white font-bold text-base py-4 sm:py-5 rounded-xl hover:bg-brand-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 mb-4"
             >
               Secure Checkout
             </button>
@@ -455,7 +455,7 @@ export default function CheckoutPage() {
                   value={newAddressForm.street}
                   onChange={(e) => { setNewAddressForm({ ...newAddressForm, street: e.target.value }); setAddressErrors(prev => ({ ...prev, street: '' })); }}
                   placeholder="e.g. 123 Luxury Lane"
-                  className={`w-full border rounded-xl px-4 py-3 text-base text-ink-900 focus:outline-none focus:border-brand-900 placeholder:text-ink-400 ${addressErrors.street ? 'border-red-400 ring-1 ring-red-400' : 'border-ink-200'}`}
+                  className={`w-full border rounded-xl px-4 py-3 text-base text-ink-900 focus:outline-none focus:border-brand-500 placeholder:text-ink-400 ${addressErrors.street ? 'border-red-400 ring-1 ring-red-400' : 'border-ink-200'}`}
                 />
                 {addressErrors.street && <p className="text-red-500 text-xs mt-1.5 font-medium">{addressErrors.street}</p>}
               </div>
@@ -468,7 +468,7 @@ export default function CheckoutPage() {
                     value={newAddressForm.city}
                     onChange={(e) => { setNewAddressForm({ ...newAddressForm, city: e.target.value }); setAddressErrors(prev => ({ ...prev, city: '' })); }}
                     placeholder="Mumbai"
-                    className={`w-full border rounded-xl px-4 py-3 text-base text-ink-900 focus:outline-none focus:border-brand-900 placeholder:text-ink-400 ${addressErrors.city ? 'border-red-400 ring-1 ring-red-400' : 'border-ink-200'}`}
+                    className={`w-full border rounded-xl px-4 py-3 text-base text-ink-900 focus:outline-none focus:border-brand-500 placeholder:text-ink-400 ${addressErrors.city ? 'border-red-400 ring-1 ring-red-400' : 'border-ink-200'}`}
                   />
                   {addressErrors.city && <p className="text-red-500 text-xs mt-1.5 font-medium">{addressErrors.city}</p>}
                 </div>
@@ -479,7 +479,7 @@ export default function CheckoutPage() {
                     value={newAddressForm.state}
                     onChange={(e) => { setNewAddressForm({ ...newAddressForm, state: e.target.value }); setAddressErrors(prev => ({ ...prev, state: '' })); }}
                     placeholder="Maharashtra"
-                    className={`w-full border rounded-xl px-4 py-3 text-base text-ink-900 focus:outline-none focus:border-brand-900 placeholder:text-ink-400 ${addressErrors.state ? 'border-red-400 ring-1 ring-red-400' : 'border-ink-200'}`}
+                    className={`w-full border rounded-xl px-4 py-3 text-base text-ink-900 focus:outline-none focus:border-brand-500 placeholder:text-ink-400 ${addressErrors.state ? 'border-red-400 ring-1 ring-red-400' : 'border-ink-200'}`}
                   />
                   {addressErrors.state && <p className="text-red-500 text-xs mt-1.5 font-medium">{addressErrors.state}</p>}
                 </div>
@@ -493,7 +493,7 @@ export default function CheckoutPage() {
                     value={newAddressForm.zip}
                     onChange={(e) => { setNewAddressForm({ ...newAddressForm, zip: e.target.value }); setAddressErrors(prev => ({ ...prev, zip: '' })); }}
                     placeholder="123456"
-                    className={`w-full border rounded-xl px-4 py-3 text-base text-ink-900 focus:outline-none focus:border-brand-900 placeholder:text-ink-400 ${addressErrors.zip ? 'border-red-400 ring-1 ring-red-400' : 'border-ink-200'}`}
+                    className={`w-full border rounded-xl px-4 py-3 text-base text-ink-900 focus:outline-none focus:border-brand-500 placeholder:text-ink-400 ${addressErrors.zip ? 'border-red-400 ring-1 ring-red-400' : 'border-ink-200'}`}
                   />
                   {addressErrors.zip && <p className="text-red-500 text-xs mt-1.5 font-medium">{addressErrors.zip}</p>}
                 </div>
@@ -504,7 +504,7 @@ export default function CheckoutPage() {
                     value={newAddressForm.country}
                     onChange={(e) => setNewAddressForm({ ...newAddressForm, country: e.target.value })}
                     placeholder="India"
-                    className="w-full border border-ink-200 rounded-xl px-4 py-3 text-base text-ink-900 focus:outline-none focus:border-brand-900 placeholder:text-ink-400"
+                    className="w-full border border-ink-200 rounded-xl px-4 py-3 text-base text-ink-900 focus:outline-none focus:border-brand-500 placeholder:text-ink-400"
                   />
                 </div>
               </div>
@@ -512,7 +512,7 @@ export default function CheckoutPage() {
               <button
                 onClick={handleSaveAddress}
                 disabled={isSavingAddress}
-                className="w-full bg-brand-950 text-white font-bold text-base py-4 rounded-xl mt-4 hover:bg-brand-900 transition-colors focus:outline-none disabled:opacity-50"
+                className="w-full bg-brand-600 text-white font-bold text-base py-4 rounded-xl mt-4 hover:bg-brand-700 transition-colors focus:outline-none disabled:opacity-50"
               >
                 {isSavingAddress ? "Saving..." : "Save & Deliver Here"}
               </button>

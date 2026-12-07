@@ -29,14 +29,14 @@ export default function CartPage() {
 
       {/* ── Main Layout ── */}
       <section className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 pt-8">
-        <h1 className="font-serif font-normal text-4xl md:text-5xl text-ink-900 mb-10">
+        <h1 className="font-serif font-normal text-4xl md:text-5xl text-ink-950 mb-10">
           Your Cart
         </h1>
 
         {cartItems.length === 0 ? (
           /* Empty State */
-          <div className="flex flex-col items-center justify-center py-20 px-6 text-center border border-ink-100 rounded-3xl bg-ink-50">
-            <div className="w-24 h-24 bg-cream rounded-full flex items-center justify-center mb-6 shadow-sm border border-ink-100">
+          <div className="flex flex-col items-center justify-center py-20 px-6 text-center border border-brand-200 rounded-3xl bg-brand-50">
+            <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center mb-6 shadow-sm border border-brand-200">
               <ShoppingBag size={40} className="text-ink-300" />
             </div>
             <h2 className="font-sans font-bold text-2xl text-ink-900 mb-2">
@@ -47,7 +47,7 @@ export default function CartPage() {
             </p>
             <Link
               href="/products"
-              className="bg-ink-900 text-white font-bold text-sm uppercase tracking-widest px-8 py-4 rounded-full hover:bg-ink-800 transition-colors inline-flex items-center gap-2"
+              className="bg-brand-600 text-white font-bold text-sm uppercase tracking-widest px-8 py-4 rounded-full hover:bg-brand-700 transition-colors inline-flex items-center gap-2"
             >
               Continue Shopping <ArrowRight size={16} />
             </Link>
@@ -60,7 +60,7 @@ export default function CartPage() {
               {cartItems.map((item) => (
                 <div
                   key={item.id}
-                  className="flex flex-col sm:flex-row gap-6 p-8 sm:p-6 border border-ink-100 rounded-2xl bg-cream relative group transition-shadow hover:shadow-md"
+                  className="flex flex-col sm:flex-row gap-6 p-8 sm:p-6 border border-brand-200 rounded-2xl bg-brand-50 relative group transition-shadow hover:shadow-md"
                 >
                   {/* Remove Button (Desktop absolute, Mobile relative) */}
                   <button
@@ -72,7 +72,7 @@ export default function CartPage() {
                   </button>
 
                   {/* Image */}
-                  <div className="relative w-full sm:w-32 aspect-square rounded-xl overflow-hidden bg-ink-50 flex-shrink-0 border border-ink-100">
+                  <div className="relative w-full sm:w-32 aspect-square rounded-xl overflow-hidden bg-white flex-shrink-0 border border-brand-200">
                     <Image
                       src={item.image}
                       alt={item.name}
@@ -102,12 +102,12 @@ export default function CartPage() {
                       </p>
 
                       {/* Quantity Selector */}
-                      <div className="inline-flex items-center border-2 border-ink-200 rounded-xl overflow-hidden bg-cream">
+                      <div className="inline-flex items-center border-2 border-brand-200 rounded-xl overflow-hidden bg-white">
                         <button
                           onClick={() => updateQuantity(item.id, item.quantity - 1, item.size)}
                           aria-label="Decrease quantity"
                           disabled={item.quantity <= 1}
-                          className="w-10 h-10 flex items-center justify-center text-ink-600 hover:bg-ink-50 transition-colors disabled:opacity-40"
+                          className="w-10 h-10 flex items-center justify-center text-ink-600 hover:bg-brand-100 transition-colors disabled:opacity-40"
                         >
                           <Minus size={14} />
                         </button>
@@ -117,7 +117,7 @@ export default function CartPage() {
                         <button
                           onClick={() => updateQuantity(item.id, item.quantity + 1, item.size)}
                           aria-label="Increase quantity"
-                          className="w-10 h-10 flex items-center justify-center text-ink-600 hover:bg-ink-50 transition-colors disabled:opacity-40"
+                          className="w-10 h-10 flex items-center justify-center text-ink-600 hover:bg-brand-100 transition-colors disabled:opacity-40"
                         >
                           <Plus size={14} />
                         </button>
@@ -129,7 +129,7 @@ export default function CartPage() {
             </div>
 
             {/* ── Order Summary (Right Column) ── */}
-            <div className="lg:col-span-4 bg-ink-50 p-6 sm:p-8 rounded-3xl border border-ink-100 sticky top-24">
+            <div className="lg:col-span-4 bg-brand-100 p-6 sm:p-8 rounded-3xl border border-brand-200 sticky top-24">
               <h2 className="font-sans font-bold text-xl text-ink-900 mb-6">Order Summary</h2>
               
               <div className="space-y-4 mb-6">
@@ -145,18 +145,18 @@ export default function CartPage() {
                 </div>
               </div>
 
-              <div className="h-px bg-ink-200 mb-6" />
+              <div className="h-px bg-brand-200 mb-6" />
 
               <div className="flex justify-between items-end mb-8">
                 <span className="font-sans font-bold text-lg text-ink-900">Total</span>
-                <span className="font-sans font-bold text-3xl text-ink-900">₹{total}</span>
+                <span className="font-sans font-bold text-3xl text-ink-950">₹{total}</span>
               </div>
 
-              <Link href="/checkout" className="w-full flex items-center justify-center gap-2 bg-ink-900 text-white font-bold text-sm uppercase tracking-widest py-4 rounded-full hover:bg-ink-800 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2">
+              <Link href="/checkout" className="w-full flex items-center justify-center gap-2 bg-brand-600 text-white font-bold text-sm uppercase tracking-widest py-4 rounded-full hover:bg-brand-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2">
                 Proceed to Checkout
               </Link>
               
-              <p className="text-center text-xs text-ink-400 mt-4">
+              <p className="text-center text-xs text-ink-500 mt-4">
                 Secure checkout. 100% genuine products.
               </p>
             </div>

@@ -140,7 +140,7 @@ export default function ProductDetailPage() {
   if (loading) {
     return (
       <div className="flex-1 bg-cream pt-24 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-ink-900"></div>
+        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-brand-600"></div>
       </div>
     );
   }
@@ -153,7 +153,7 @@ export default function ProductDetailPage() {
         <p className="text-ink-500 mb-8">We couldn&apos;t find the product you&apos;re looking for.</p>
         <Link
           href="/products"
-          className="bg-ink-900 text-white font-bold text-sm uppercase tracking-widest px-8 py-3.5 rounded-full hover:bg-ink-800 transition-colors"
+          className="bg-brand-600 text-white font-bold text-sm uppercase tracking-widest px-8 py-3.5 rounded-full hover:bg-brand-700 transition-colors"
         >
           Browse All Products
         </Link>
@@ -217,7 +217,7 @@ export default function ProductDetailPage() {
                         }
                       }}
                       aria-label={`View image ${i + 1}`}
-                      className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 transition-all duration-200 flex-shrink-0 ${i === activeImage ? "border-ink-900 shadow-md" : "border-ink-200 hover:border-ink-400"
+                      className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 transition-all duration-200 flex-shrink-0 ${i === activeImage ? "border-ink-950 shadow-md" : "border-ink-200 hover:border-ink-400"
                         } ${!showAllThumbs && isExtra && hasMore ? "hidden md:block" : ""}`}
                     >
                       <Image src={src} alt={`Thumbnail ${i + 1}`} fill sizes="80px" className="object-cover" />
@@ -284,7 +284,7 @@ export default function ProductDetailPage() {
                         key={size}
                         onClick={() => handleSizeChange(i)}
                         className={`px-5 py-2.5 rounded-xl font-sans font-semibold text-sm border-2 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 relative ${i === selectedSize
-                          ? "border-ink-900 bg-ink-900 text-white"
+                          ? "border-ink-950 bg-ink-950 text-cream"
                           : "border-ink-200 text-ink-600 hover:border-ink-400 bg-cream"
                           }`}
                         aria-pressed={i === selectedSize}
@@ -332,8 +332,8 @@ export default function ProductDetailPage() {
                 onClick={handleAddToCart}
                 aria-label="Add to cart"
                 className={`flex-1 flex items-center justify-center gap-2.5 py-4 rounded-full font-bold text-sm uppercase tracking-widest transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 ${added
-                  ? "bg-brand-500 text-white"
-                  : "bg-ink-900 text-white hover:bg-ink-800"
+                  ? "bg-brand-800 text-white"
+                  : "bg-brand-600 text-white hover:bg-brand-700"
                   }`}
               >
                 {added ? (

@@ -69,10 +69,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 
   const getIconColor = (type: ToastType) => {
     switch (type) {
-      case "success": return "text-brand-500";
+      case "success": return "text-brand-600";
       case "error": return "text-red-500";
       case "warning": return "text-amber-500";
-      default: return "text-brand-500";
+      default: return "text-brand-600";
     }
   };
 

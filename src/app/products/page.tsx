@@ -78,12 +78,12 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
   return (
     <article
       aria-label={product.name}
-      className="min-w-0 bg-white rounded-2xl overflow-hidden border border-ink-200/70 hover:shadow-lg hover:shadow-brand-950/5 transition-shadow duration-300 group flex flex-col motion-reduce:transition-none"
+      className="min-w-0 bg-white rounded-2xl overflow-hidden border border-brand-200 hover:shadow-lg hover:shadow-brand-900/10 transition-shadow duration-300 group flex flex-col motion-reduce:transition-none"
       style={{ animationDelay: `${index * 60}ms` }}
     >
       <Link href={`/products/${product.id}`} className="flex flex-col flex-grow focus:outline-none focus:ring-2 focus:ring-brand-500">
         {/* Image */}
-        <div className="relative aspect-square overflow-hidden bg-ink-50">
+        <div className="relative aspect-square overflow-hidden bg-brand-100">
           {product.images.map((src, i) => (
             <Image
               key={i}
@@ -118,8 +118,8 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
           onClick={handleAddToCart}
           aria-label={`Add ${product.name} to cart`}
           className={`w-full min-h-11 px-2 whitespace-nowrap text-white font-bold text-[10px] sm:text-[11px] md:text-xs uppercase tracking-wider md:tracking-widest rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 motion-reduce:transition-none ${isAdded
-            ? "bg-brand-600 hover:bg-brand-700"
-            : "bg-brand-800 hover:bg-brand-900"
+            ? "bg-brand-800"
+            : "bg-brand-600 hover:bg-brand-700"
             }`}
         >
           {isAdded ? "ADDED TO CART" : "ADD TO CART"}
@@ -170,8 +170,8 @@ function FilterSidebar({
     <aside aria-label="Product filters" className="p-6 space-y-8">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h2 className="font-sans font-bold text-xl tracking-wider uppercase text-ink-900">FILTERS</h2>
-        <button onClick={onClear} className="font-sans font-semibold text-sm text-brand-500 hover:text-brand-700 transition-colors">
+        <h2 className="font-sans font-bold text-xl tracking-wider uppercase text-ink-950">FILTERS</h2>
+        <button onClick={onClear} className="font-sans font-semibold text-sm text-brand-600 hover:text-brand-700 transition-colors">
           CLEAR
         </button>
       </div>
@@ -188,8 +188,8 @@ function FilterSidebar({
               aria-pressed={activeCategory === cat.id}
               onClick={() => onCategoryChange(cat.id)}
               className={`px-5 py-3 rounded-xl font-sans font-medium text-sm text-left transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 ${activeCategory === cat.id
-                ? "bg-ink-900 text-white"
-                : "bg-ink-100 text-ink-600 border border-ink-200 hover:bg-ink-200"
+                ? "bg-ink-950 text-cream"
+                : "bg-white text-ink-800 border border-brand-200 hover:bg-brand-100"
                 }`}
             >
               {cat.label}
@@ -211,7 +211,7 @@ function FilterSidebar({
               <div
                 key={i}
                 style={{ height: `${bar.height}%` }}
-                className="flex-1 rounded-full bg-brand-400"
+                className="flex-1 rounded-full bg-brand-300"
               />
             ))}
           </div>
@@ -233,7 +233,7 @@ function FilterSidebar({
 
             {/* Min handle */}
             <div
-              className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-7 h-7 bg-cream rounded-full shadow-[0_2px_10px_rgba(0,0,0,0.2)] flex items-center justify-center cursor-grab"
+              className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-7 h-7 bg-white rounded-full shadow-[0_2px_10px_rgba(0,0,0,0.2)] flex items-center justify-center cursor-grab"
               style={{ left: `${getPercent(pendingMin)}%` }}
             >
               <div className="w-3.5 h-3.5 bg-brand-600 rounded-full" />
@@ -241,7 +241,7 @@ function FilterSidebar({
 
             {/* Max handle */}
             <div
-              className="absolute top-1/2 -translate-y-1/2 translate-x-1/2 w-7 h-7 bg-cream rounded-full shadow-[0_2px_10px_rgba(0,0,0,0.2)] flex items-center justify-center cursor-grab"
+              className="absolute top-1/2 -translate-y-1/2 translate-x-1/2 w-7 h-7 bg-white rounded-full shadow-[0_2px_10px_rgba(0,0,0,0.2)] flex items-center justify-center cursor-grab"
               style={{ right: `${100 - getPercent(pendingMax)}%` }}
             >
               <div className="w-3.5 h-3.5 bg-brand-600 rounded-full" />
@@ -260,7 +260,7 @@ function FilterSidebar({
               min={0}
               max={pendingMax - 1}
               onChange={(e) => onMinChange(Math.min(Number(e.target.value), pendingMax - 1))}
-              className="w-full bg-cream border border-ink-200 rounded-lg px-4 py-3 text-center font-bold text-lg text-ink-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full bg-white border border-brand-200 rounded-lg px-4 py-3 text-center font-bold text-lg text-ink-950 focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
           <span className="text-ink-400 mt-5 font-bold">—</span>
@@ -273,7 +273,7 @@ function FilterSidebar({
               min={pendingMin + 1}
               max={PRICE_MAX}
               onChange={(e) => onMaxChange(Math.max(Number(e.target.value), pendingMin + 1))}
-              className="w-full bg-cream border border-ink-200 rounded-lg px-4 py-3 text-center font-bold text-lg text-ink-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full bg-white border border-brand-200 rounded-lg px-4 py-3 text-center font-bold text-lg text-ink-950 focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
         </div>
@@ -281,7 +281,7 @@ function FilterSidebar({
         {/* Apply */}
         <button
           onClick={onApply}
-          className="mt-4 w-full bg-ink-900 text-white py-4 rounded-xl font-bold text-sm tracking-[0.15em] uppercase hover:bg-ink-800 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 motion-reduce:transition-none"
+          className="mt-4 w-full bg-brand-600 text-white py-4 rounded-xl font-bold text-sm tracking-[0.15em] uppercase hover:bg-brand-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 motion-reduce:transition-none"
         >
           APPLY FILTER
         </button>
@@ -302,11 +302,11 @@ function Pagination({ currentPage, totalPages, onPageChange }: { currentPage: nu
 
   return (
     <div className="flex justify-center mt-12 mb-4">
-      <div className="flex items-center border border-ink-200 rounded overflow-hidden">
+      <div className="flex items-center border border-brand-200 rounded overflow-hidden">
         <button
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage === 1}
-          className="px-4 py-2 font-sans text-sm text-ink-500 bg-ink-100 hover:bg-ink-200 disabled:opacity-50 disabled:cursor-not-allowed border-r border-ink-200 transition-colors"
+          className="px-4 py-2 font-sans text-sm text-ink-600 bg-brand-100 hover:bg-brand-200 disabled:opacity-50 disabled:cursor-not-allowed border-r border-brand-200 transition-colors"
         >
           Previous
         </button>
@@ -314,9 +314,9 @@ function Pagination({ currentPage, totalPages, onPageChange }: { currentPage: nu
           <button
             key={p}
             onClick={() => onPageChange(p)}
-            className={`px-4 py-2 font-sans text-sm border-r border-ink-200 transition-colors ${currentPage === p
+            className={`px-4 py-2 font-sans text-sm border-r border-brand-200 transition-colors ${currentPage === p
               ? "bg-brand-600 text-white"
-              : "bg-cream text-brand-500 hover:bg-ink-50"
+              : "bg-white text-brand-600 hover:bg-brand-50"
               }`}
           >
             {p}
@@ -325,7 +325,7 @@ function Pagination({ currentPage, totalPages, onPageChange }: { currentPage: nu
         <button
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
-          className="px-4 py-2 font-sans text-sm bg-cream text-brand-500 hover:bg-ink-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="px-4 py-2 font-sans text-sm bg-white text-brand-600 hover:bg-brand-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           Next
         </button>
@@ -497,7 +497,7 @@ function ProductsContent() {
       <div className="flex min-h-[calc(100vh-5rem)]">
 
         {/* ── Desktop Sidebar ─────────────────────────────────────── */}
-        <aside className="hidden lg:block w-72 xl:w-80 bg-cream border-r border-ink-200 sticky top-20 h-[calc(100vh-5rem)] overflow-y-auto shrink-0">
+        <aside className="hidden lg:block w-72 xl:w-80 bg-brand-50 border-r border-brand-200 sticky top-20 h-[calc(100vh-5rem)] overflow-y-auto shrink-0">
           <FilterSidebar {...sidebarProps} />
         </aside>
 
@@ -509,13 +509,13 @@ function ProductsContent() {
               onClick={() => setDrawerOpen(false)}
               aria-hidden="true"
             />
-            <div className="fixed inset-y-0 left-0 z-50 w-80 max-w-full bg-cream overflow-y-auto lg:hidden shadow-2xl">
+            <div className="fixed inset-y-0 left-0 z-50 w-80 max-w-full bg-brand-50 overflow-y-auto lg:hidden shadow-2xl">
               <div className="flex items-center justify-between px-6 pt-6 pb-2">
                 <span className="font-bold text-xl uppercase tracking-wider text-ink-900">Filters</span>
                 <button
                   onClick={() => setDrawerOpen(false)}
                   aria-label="Close filters"
-                  className="p-2 rounded-full hover:bg-ink-100 transition-colors"
+                  className="p-2 rounded-full hover:bg-brand-100 transition-colors"
                 >
                   <X size={20} />
                 </button>
@@ -530,14 +530,14 @@ function ProductsContent() {
           {/* Mobile Back to Home */}
           <Link
             href="/"
-            className="md:hidden inline-flex items-center gap-2 text-ink-700 hover:text-ink-900 mb-5 transition-colors text-sm font-semibold bg-cream border border-ink-200 px-5 py-2.5 rounded-full shadow-sm"
+            className="md:hidden inline-flex items-center gap-2 text-ink-700 hover:text-ink-900 mb-5 transition-colors text-sm font-semibold bg-brand-50 border border-brand-200 px-5 py-2.5 rounded-full shadow-sm"
           >
             <ChevronLeft size={16} />
             Back to Home
           </Link>
 
           {/* Results Bar + Mobile Filter Toggle */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between bg-cream border border-ink-100 rounded-xl px-5 py-4 mb-6 gap-4">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between bg-brand-50 border border-brand-200 rounded-xl px-5 py-4 mb-6 gap-4">
             <div>
               <p className="font-sans text-base text-ink-600">
                 Showing{" "}
@@ -549,13 +549,13 @@ function ProductsContent() {
               {searchTerm && (
                 <p className="font-sans text-sm text-ink-500 mt-1">
                   Search results for: <span className="font-bold text-ink-900">&quot;{searchTerm}&quot;</span>
-                  <button onClick={() => setSearchTerm("")} className="ml-3 text-brand-500 hover:underline text-xs">Clear search</button>
+                  <button onClick={() => setSearchTerm("")} className="ml-3 text-brand-600 hover:underline text-xs">Clear search</button>
                 </p>
               )}
             </div>
             <button
               onClick={() => setDrawerOpen(true)}
-              className="lg:hidden flex items-center gap-2 font-sans font-bold text-sm text-ink-700 border border-ink-200 rounded-xl px-4 py-2 hover:bg-ink-50 transition-colors"
+              className="lg:hidden flex items-center gap-2 font-sans font-bold text-sm text-ink-700 border border-brand-200 rounded-xl px-4 py-2 hover:bg-brand-50 transition-colors"
             >
               <SlidersHorizontal size={16} />
               Filters
@@ -565,7 +565,7 @@ function ProductsContent() {
           {/* Product Grid */}
           {loading ? (
             <div className="flex items-center justify-center py-24">
-              <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-ink-900"></div>
+              <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-brand-600"></div>
             </div>
           ) : filtered.length > 0 ? (
             <>
@@ -592,7 +592,7 @@ function ProductsContent() {
               </p>
               <button
                 onClick={handleClear}
-                className="bg-ink-900 text-white font-bold text-sm uppercase tracking-widest px-8 py-3 rounded-full hover:bg-ink-800 transition-colors"
+                className="bg-brand-600 text-white font-bold text-sm uppercase tracking-widest px-8 py-3 rounded-full hover:bg-brand-700 transition-colors"
               >
                 CLEAR FILTERS
               </button>
@@ -610,7 +610,7 @@ export default function ProductsPage() {
   return (
     <Suspense fallback={
       <div className="flex-1 bg-cream pt-20 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-ink-900"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-brand-600"></div>
       </div>
     }>
       <ProductsContent />

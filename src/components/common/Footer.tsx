@@ -53,10 +53,10 @@ const socials = [
 function ColumnTitle({ children }: { children: React.ReactNode }) {
   return (
     <div className="mb-3">
-      <h3 className="font-sans font-semibold text-xs tracking-[0.2em] uppercase text-brand-800">
+      <h3 className="font-sans font-semibold text-xs tracking-[0.2em] uppercase text-cream">
         {children}
       </h3>
-      <div className="w-8 h-0.5 bg-brand-500 rounded-full mt-2" />
+      <div className="w-8 h-0.5 bg-brand-400 rounded-full mt-2" />
     </div>
   );
 }
@@ -65,25 +65,25 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-auto bg-parchment w-full border-t border-ink-200">
+    <footer className="mt-auto bg-brand-900 w-full border-t border-brand-600">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-8 md:pt-10 pb-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-x-8 gap-y-6 lg:gap-x-12">
 
           {/* Brand */}
           <div className="sm:col-span-2 md:col-span-5 flex flex-col items-start">
-            <Link href="/" className="inline-block mb-2" aria-label="Choose Me Natural home">
+            <Link href="/" className="inline-block mb-3 p-2 rounded-2xl bg-cream shadow-md shadow-black/20" aria-label="Choose Me Natural home">
               <div className="relative w-[72px] h-[62px] sm:w-[84px] sm:h-[72px]">
                 <Image
                   src="/logo-transparent.png"
                   alt="Choose Me Natural"
                   fill
                   sizes="84px"
-                  className="object-contain object-left"
+                  className="object-contain"
                 />
               </div>
             </Link>
-            <p className="font-serif text-lg text-ink-900 mb-3 sm:mb-1">Pure botanicals, thoughtfully made.</p>
-            <p className="hidden sm:block font-sans text-sm text-ink-600 leading-relaxed mb-3 max-w-sm">
+            <p className="font-serif text-lg text-cream mb-3 sm:mb-1">Pure botanicals, thoughtfully made.</p>
+            <p className="hidden sm:block font-sans text-sm text-cream/75 leading-relaxed mb-3 max-w-sm">
               Natural care crafted with pure ingredients to turn your everyday routine into a refreshing ritual.
             </p>
             <div className="flex gap-3">
@@ -94,7 +94,7 @@ export default function Footer() {
                   aria-label={label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-11 h-11 rounded-full border border-ink-300 flex items-center justify-center text-brand-700 hover:border-brand-600 hover:bg-brand-600 hover:text-white transition-colors duration-300"
+                  className="w-11 h-11 rounded-full border border-white/25 flex items-center justify-center text-cream hover:border-cream hover:bg-cream hover:text-brand-800 transition-colors duration-300"
                 >
                   <Icon width={18} height={18} strokeWidth={2} />
                 </a>
@@ -108,7 +108,7 @@ export default function Footer() {
             <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-6 -my-1">
               {quickLinks.map(({ label, href }) => (
                 <li key={href}>
-                  <Link href={href} className="inline-flex min-h-8 items-center font-sans text-sm text-ink-700 hover:text-brand-600 transition-colors">
+                  <Link href={href} className="inline-flex min-h-8 items-center font-sans text-sm text-cream/80 hover:text-white transition-colors">
                     {label}
                   </Link>
                 </li>
@@ -128,14 +128,14 @@ export default function Footer() {
                     aria-label={`${label}: ${value}`}
                     className="flex items-center sm:items-start gap-3 group"
                   >
-                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-brand-50 group-hover:bg-brand-100 flex items-center justify-center flex-shrink-0 transition-colors duration-200">
-                      <Icon size={16} className="text-brand-600" aria-hidden="true" />
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-white/10 group-hover:bg-white/15 flex items-center justify-center flex-shrink-0 transition-colors duration-200">
+                      <Icon size={16} className="text-brand-200" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
-                      <p className="font-sans font-semibold text-[11px] tracking-[0.18em] uppercase text-ink-500 hidden sm:block">
+                      <p className="font-sans font-semibold text-[11px] tracking-[0.18em] uppercase text-cream/60 hidden sm:block">
                         {label}
                       </p>
-                      <p className="font-sans font-medium text-sm text-ink-900 whitespace-pre-line leading-snug break-words group-hover:text-brand-700 transition-colors">
+                      <p className="font-sans font-medium text-sm text-cream whitespace-pre-line leading-snug break-words group-hover:text-brand-200 transition-colors">
                         {value}
                       </p>
                     </div>
@@ -147,14 +147,14 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-6 pt-3 border-t border-ink-300/60 flex flex-col-reverse md:flex-row items-center justify-between gap-0.5 md:gap-3 text-center">
-          <p className="font-sans text-[13px] sm:text-sm text-ink-500">
+        <div className="mt-6 pt-3 border-t border-white/15 flex flex-col-reverse md:flex-row items-center justify-between gap-0.5 md:gap-3 text-center">
+          <p className="font-sans text-[13px] sm:text-sm text-cream/60">
             © {year} Choose Me Natural. All rights reserved.
           </p>
           <ul className="flex items-center gap-x-5 gap-y-1 flex-wrap justify-center">
             {legalLinks.map(({ label, href }) => (
               <li key={href}>
-                <Link href={href} className="inline-flex min-h-8 items-center font-sans text-sm text-ink-500 hover:text-brand-700 transition-colors">
+                <Link href={href} className="inline-flex min-h-8 items-center font-sans text-sm text-cream/70 hover:text-white transition-colors">
                   {label}
                 </Link>
               </li>

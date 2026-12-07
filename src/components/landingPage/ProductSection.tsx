@@ -57,13 +57,13 @@ function ProductCard({ product, isVisible, index }: { product: Product; isVisibl
 
   return (
     <article
-      className={`min-w-0 bg-white rounded-2xl overflow-hidden border border-ink-200/70 hover:shadow-lg hover:shadow-brand-950/5 transition-all duration-300 group flex flex-col h-full motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+      className={`min-w-0 bg-white rounded-2xl overflow-hidden border border-brand-200 hover:shadow-lg hover:shadow-brand-900/10 transition-all duration-300 group flex flex-col h-full motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
         }`}
       style={{ transitionDelay: `${index * 100}ms` }}
     >
       <Link href={`/products/${product.id}`} className="flex flex-col flex-grow outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 rounded-2xl overflow-hidden">
         {/* Image Area */}
-        <div className="relative overflow-hidden aspect-square bg-ink-50 flex-shrink-0">
+        <div className="relative overflow-hidden aspect-square bg-brand-100 flex-shrink-0">
           {product.images.slice(0, 2).map((img, i) => {
             const hasMultipleImages = product.images.length > 1;
             return (
@@ -87,17 +87,17 @@ function ProductCard({ product, isVisible, index }: { product: Product; isVisibl
 
         {/* Content Area */}
         <div className="px-3 sm:px-4 pt-4 pb-3 flex flex-col flex-grow">
-          <h3 className="font-sans font-semibold text-sm md:text-base lg:text-lg text-ink-900 leading-snug text-center mb-2 md:mb-3 line-clamp-2 break-words">
+          <h3 className="font-sans font-semibold text-sm md:text-base lg:text-lg text-ink-950 leading-snug text-center mb-2 md:mb-3 line-clamp-2 break-words">
             {product.name}
           </h3>
 
           <div className="flex items-center justify-center gap-1.5 md:gap-2 mb-2">
-            <span className="font-sans font-bold text-lg md:text-2xl text-brand-800 tabular-nums">
+            <span className="font-sans font-bold text-lg md:text-2xl text-ink-950 tabular-nums">
               {product.currency}{product.currentPrice}
             </span>
           </div>
 
-          <p className="font-sans font-normal text-xs text-ink-500 text-center line-clamp-1">
+          <p className="font-sans font-normal text-xs text-ink-600 text-center line-clamp-1">
             {product.benefit}
           </p>
         </div>
@@ -107,8 +107,8 @@ function ProductCard({ product, isVisible, index }: { product: Product; isVisibl
           onClick={handleAddToCart}
           aria-label={`Add ${product.name} to cart`}
           className={`w-full min-h-11 px-2 whitespace-nowrap text-white font-sans font-bold text-[10px] sm:text-[11px] md:text-xs uppercase tracking-wider md:tracking-widest rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 ${isAdded
-              ? "bg-brand-500 hover:bg-brand-600"
-              : "bg-brand-800 hover:bg-brand-900"
+              ? "bg-brand-800"
+              : "bg-brand-600 hover:bg-brand-700"
             }`}
         >
           {isAdded ? "ADDED TO CART" : "ADD TO CART"}
@@ -168,11 +168,11 @@ export default function ProductSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="bg-cream pt-6 md:pt-12 pb-12 md:pb-20 w-full">
+    <section ref={sectionRef} className="bg-brand-50 pt-6 md:pt-12 pb-12 md:pb-20 w-full">
       {/* Section Header */}
       <div className="text-center px-6">
         <h2
-          className={`font-serif font-normal text-[clamp(2rem,5vw,3.5rem)] text-ink-900 mb-4 transition-all duration-600 ease-out motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          className={`font-serif font-normal text-[clamp(2rem,5vw,3.5rem)] text-ink-950 mb-4 transition-all duration-600 ease-out motion-reduce:transition-none motion-reduce:transform-none ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
         >
           Our Products
@@ -188,12 +188,12 @@ export default function ProductSection() {
         <div className="flex flex-wrap justify-center gap-3 md:gap-6 pb-4 md:pb-0">
           {!loaded && products.length === 0 &&
             Array.from({ length: 4 }, (_, i) => (
-              <div key={`skeleton-${i}`} aria-hidden="true" className={`${ITEM_WIDTH} ${i === 2 ? "hidden md:block" : i === 3 ? "hidden lg:block" : ""} rounded-2xl overflow-hidden border border-ink-200/70 bg-white`}>
-                <div className="aspect-square bg-parchment animate-pulse motion-reduce:animate-none" />
+              <div key={`skeleton-${i}`} aria-hidden="true" className={`${ITEM_WIDTH} ${i === 2 ? "hidden md:block" : i === 3 ? "hidden lg:block" : ""} rounded-2xl overflow-hidden border border-brand-200 bg-white`}>
+                <div className="aspect-square bg-brand-100 animate-pulse motion-reduce:animate-none" />
                 <div className="p-4 space-y-3">
-                  <div className="h-4 w-3/4 mx-auto rounded bg-ink-100" />
-                  <div className="h-5 w-1/3 mx-auto rounded bg-ink-100" />
-                  <div className="h-11 rounded-full bg-ink-100" />
+                  <div className="h-4 w-3/4 mx-auto rounded bg-brand-100" />
+                  <div className="h-5 w-1/3 mx-auto rounded bg-brand-100" />
+                  <div className="h-11 rounded-full bg-brand-100" />
                 </div>
               </div>
             ))}
@@ -212,7 +212,7 @@ export default function ProductSection() {
       <div className="flex justify-center mt-8 md:mt-12 px-6">
         <Link
           href="/products"
-          className="rounded-full border border-brand-800 text-brand-800 font-sans font-bold text-xs md:text-sm uppercase tracking-widest py-4 px-10 sm:px-12 hover:bg-brand-800 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
+          className="rounded-full border border-ink-950 text-ink-950 font-sans font-bold text-xs md:text-sm uppercase tracking-widest py-4 px-10 sm:px-12 hover:bg-ink-950 hover:text-cream transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 focus:ring-offset-brand-50"
         >
           VIEW ALL PRODUCTS
         </Link>
