@@ -65,16 +65,21 @@ export function peekCached<T = any>(path: string): T | null {
 
 /**
  * Render free instances cold-start: the first hit can drop the connection or
- * return 502/503. Retry once on network errors and 5xx; never on 4xx.
+ * return 502/503, and a burst can hit the rate limiter (429). Retry those with
+ * backoff; other 4xx are real answers and fail at once.
  */
+const RETRY_DELAYS_MS = [2000, 5000];
+
 async function getWithRetry(url: string) {
-  try {
-    return await axios.get(url);
-  } catch (err) {
-    const status = axios.isAxiosError(err) ? err.response?.status : undefined;
-    if (status !== undefined && status < 500) throw err;
-    await new Promise((r) => setTimeout(r, 1500));
-    return axios.get(url);
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await axios.get(url);
+    } catch (err) {
+      const status = axios.isAxiosError(err) ? err.response?.status : undefined;
+      const retryable = status === undefined || status >= 500 || status === 429;
+      if (!retryable || attempt >= RETRY_DELAYS_MS.length) throw err;
+      await new Promise((r) => setTimeout(r, RETRY_DELAYS_MS[attempt]));
+    }
   }
 }
 

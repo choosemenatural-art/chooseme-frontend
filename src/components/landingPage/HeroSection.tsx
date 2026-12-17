@@ -34,6 +34,12 @@ export default function HeroSection() {
   const [allSlides, setAllSlides] = useState<ISlide[]>([]);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
+  const [bannersSettled, setBannersSettled] = useState(false);
+  // The slide image has no intrinsic size until it downloads, so the banner-shaped
+  // placeholder stays until the first one has loaded (avoids a 0px -> full jump).
+  const [imageReady, setImageReady] = useState(false);
+  const showPlaceholder = !imageReady;
+  const pulsing = showPlaceholder && !(bannersSettled && allSlides.length === 0);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
 
@@ -66,7 +72,7 @@ export default function HeroSection() {
       }
     }).catch((err) => {
       warnFetchFailed("banners", err);
-    });
+    }).finally(() => setBannersSettled(true));
   }, []);
 
   useEffect(() => {
@@ -132,7 +138,7 @@ export default function HeroSection() {
       // height); on tablet/desktop the height is capped at 47vw (a 1920x900
       // image), so wide 16:9 art only loses thin top/bottom background strips,
       // never its sides. Slides share one grid cell so they can cross-fade.
-      className={`relative w-full mt-24 lg:mt-28 grid overflow-hidden bg-parchment touch-pan-y ${finalSlides.length === 0 ? "min-h-[60vh] md:min-h-[47vw]" : ""}`}
+      className={`relative w-full mt-24 lg:mt-28 grid overflow-hidden bg-parchment touch-pan-y ${showPlaceholder ? `aspect-[32/15] ${pulsing ? "animate-pulse motion-reduce:animate-none" : ""}` : ""}`}
       aria-label="Hero section"
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
@@ -214,6 +220,7 @@ export default function HeroSection() {
                 sizes="100vw"
                 className="w-full h-auto md:max-h-[47vw] object-cover object-center"
                 unoptimized={slide.image.startsWith("http://localhost")}
+                onLoad={() => setImageReady(true)}
               />
 
               {/* Scrim keeps text legible over busy product photography */}

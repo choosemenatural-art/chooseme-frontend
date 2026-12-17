@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { PRODUCTS_PATH, loadCached, warnFetchFailed } from "../../lib/api";
+import { SlowLoadNotice } from "../common/LoadState";
 import { useCart } from "../../context/CartContext";
 
 interface Product {
@@ -206,6 +207,7 @@ export default function ProductSection() {
             </div>
           ))}
         </div>
+        <SlowLoadNotice active={!loaded && products.length === 0} />
       </div>
 
       {/* View All Products Button */}

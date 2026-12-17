@@ -7,6 +7,7 @@ import { CATEGORIES_PATH, PRODUCTS_PATH, cachedGet, peekCached, warnFetchFailed 
 import { useSearchParams, useRouter } from "next/navigation";
 import { useCart } from "../../context/CartContext";
 import { SlidersHorizontal, X, ChevronLeft } from "lucide-react";
+import { LoadError, SlowLoadNotice } from "../../components/common/LoadState";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -84,7 +85,12 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
       <Link href={`/products/${product.id}`} className="flex flex-col flex-grow focus:outline-none focus:ring-2 focus:ring-brand-500">
         {/* Image */}
         <div className="relative aspect-square overflow-hidden bg-brand-100">
-          {product.images.map((src, i) => (
+          {product.images.map((src, i) => {
+            // Mount only the previous, current and next photo: stacking every photo
+            // made each card download all of them up front (slow on mobile data).
+            const n = product.images.length;
+            if (i !== imgIdx && i !== (imgIdx + 1) % n && i !== (imgIdx - 1 + n) % n) return null;
+            return (
             <Image
               key={i}
               src={src}
@@ -93,7 +99,8 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
               sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
               className={`object-cover transition-opacity duration-500 group-hover:scale-105 group-hover:transition-transform motion-reduce:transition-none ${i === imgIdx ? "opacity-100" : "opacity-0"}`}
             />
-          ))}
+            );
+          })}
           {/* Dots */}
           <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
             {product.images.map((_, i) => (
@@ -348,6 +355,8 @@ function ProductsContent() {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   const [activeCategory, setActiveCategory] = useState(initialCategory);
   const [searchTerm, setSearchTerm] = useState(initialSearch);
@@ -399,20 +408,25 @@ function ProductsContent() {
     // Render instantly from the session cache when available, then refresh.
     const cachedProds = peekCached(PRODUCTS_PATH);
     const cachedCats = peekCached(CATEGORIES_PATH);
-    if (cachedProds && cachedCats) {
+    const hasCache = !!(cachedProds && cachedCats);
+    if (hasCache) {
       apply(cachedProds, cachedCats);
       setLoading(false);
     } else {
       setLoading(true);
     }
+    setFailed(false);
 
     Promise.all([cachedGet(PRODUCTS_PATH), cachedGet(CATEGORIES_PATH)])
       .then(([prodJson, catJson]) => {
         if (prodJson !== cachedProds || catJson !== cachedCats) apply(prodJson, catJson);
       })
-      .catch((error) => warnFetchFailed("products", error))
+      .catch((error) => {
+        warnFetchFailed("products", error);
+        if (!hasCache) setFailed(true);
+      })
       .finally(() => setLoading(false));
-  }, []);
+  }, [attempt]);
 
   useEffect(() => {
     const category = searchParams.get("category");
@@ -564,9 +578,24 @@ function ProductsContent() {
 
           {/* Product Grid */}
           {loading ? (
-            <div className="flex items-center justify-center py-24">
-              <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-brand-600"></div>
-            </div>
+            <>
+              {/* Same grid and card shape as the real cards, so nothing jumps when they arrive. */}
+              <div aria-hidden="true" className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5 md:gap-7">
+                {Array.from({ length: ITEMS_PER_PAGE }, (_, i) => (
+                  <div key={i} className="bg-white rounded-2xl overflow-hidden border border-brand-200 flex flex-col">
+                    <div className="aspect-square bg-brand-100 animate-pulse motion-reduce:animate-none" />
+                    <div className="px-3 sm:px-4 pt-4 pb-3 space-y-3">
+                      <div className="h-4 w-3/4 mx-auto rounded bg-brand-100" />
+                      <div className="h-4 w-1/3 mx-auto rounded bg-brand-100" />
+                      <div className="h-10 rounded-full bg-brand-100" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <SlowLoadNotice active={loading} />
+            </>
+          ) : failed ? (
+            <LoadError what="products" onRetry={() => setAttempt((a) => a + 1)} />
           ) : filtered.length > 0 ? (
             <>
               <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5 md:gap-7">
