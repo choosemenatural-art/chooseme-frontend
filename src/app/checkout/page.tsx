@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import axios from "axios";
-import { Check, CreditCard, ShieldCheck, MapPin, X } from "lucide-react";
+import { Check, CreditCard, ShieldCheck, MapPin, X, Banknote } from "lucide-react";
 import { useCart } from "../../context/CartContext";
 import { useToast } from "../../context/ToastContext";
 
@@ -27,6 +27,8 @@ export default function CheckoutPage() {
 
   const [isSavingAddress, setIsSavingAddress] = useState(false);
   const [isVerifyingPayment, setIsVerifyingPayment] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState<"razorpay" | "cod">("razorpay");
+  const [isPlacingOrder, setIsPlacingOrder] = useState(false);
 
   useEffect(() => {
     const fetchAddresses = async () => {
@@ -47,6 +49,7 @@ export default function CheckoutPage() {
             name: addr.city?.toLowerCase() || 'Address',
             line1: `${addr.street ? addr.street + ", " : ""}${addr.state?.toLowerCase() || ''}`,
             line2: addr.zipCode,
+            raw: addr,
           }));
           setAddresses(mappedAddresses);
           if (mappedAddresses.length > 0) {
@@ -109,6 +112,7 @@ export default function CheckoutPage() {
           name: addr.city?.toLowerCase() || 'Address',
           line1: `${addr.street ? addr.street + ", " : ""}${addr.state?.toLowerCase() || ''}`,
           line2: addr.zipCode,
+          raw: addr,
         }));
         setAddresses(mappedAddresses);
         if (mappedAddresses.length > 0) {
@@ -176,13 +180,35 @@ export default function CheckoutPage() {
         size: item.size,
       }));
 
+      const raw = selectedAddress?.raw || {};
       const orderShippingAddress = {
-        street: selectedAddress?.line1.split(", ")[0] || '',
-        city: selectedAddress?.name || '',
-        state: selectedAddress?.line1.split(", ")[1] || '',
-        zipCode: selectedAddress?.line2 || '',
-        country: "India"
+        street: raw.street || raw.city || '',
+        city: raw.city || '',
+        state: raw.state || '',
+        zipCode: raw.zipCode || '',
+        country: raw.country || "India"
       };
+
+      if (paymentMethod === "cod") {
+        setIsPlacingOrder(true);
+        try {
+          const codRes = await axios.post(`${API_URL}/v1/payments/cod`, {
+            items: orderItems,
+            shippingAddress: orderShippingAddress,
+          }, {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          if (codRes.data.success) {
+            clearCart();
+            window.location.href = "/order-success";
+            return;
+          }
+          showToast(codRes.data.message || "Could not place your order.", "error");
+        } finally {
+          setIsPlacingOrder(false);
+        }
+        return;
+      }
 
       // Call backend to create Razorpay order only (no DB save yet)
       const createOrderRes = await axios.post(`${API_URL}/v1/payments/create-order`, {
@@ -208,7 +234,7 @@ export default function CheckoutPage() {
         key: key_id || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "rzp_test_YourTestKey", // Use backend key first to guarantee match
         amount: razorpayOrder.amount,
         currency: razorpayOrder.currency,
-        name: "Choose Me Natural",
+        name: "Choose me natural soap",
         description: "Order Payment",
         order_id: razorpayOrder.id,
         handler: async function (response: any) {
@@ -340,7 +366,49 @@ export default function CheckoutPage() {
               </div>
             </div>
 
+            {/* Step 2: PAYMENT METHOD */}
+            <div className="flex flex-col gap-6">
+              <div className="flex items-start gap-4">
+                <div className="w-8 h-8 rounded-full bg-brand-900 text-white flex items-center justify-center text-sm font-bold flex-shrink-0 mt-1">
+                  2
+                </div>
+                <h2 className="font-serif font-normal text-[clamp(2rem,5vw,3rem)] text-brand-900 text-left w-full leading-[1.1]">
+                  Payment<br />Method
+                </h2>
+              </div>
 
+              <div role="radiogroup" aria-label="Payment method" className="flex flex-col sm:flex-row flex-wrap gap-6 ml-0 sm:ml-12 mt-4">
+                {([
+                  { id: "razorpay", icon: CreditCard, title: "Pay Online", note: "UPI, cards, net banking via Razorpay" },
+                  { id: "cod", icon: Banknote, title: "Cash on Delivery", note: "Pay in cash when your order arrives" },
+                ] as const).map(({ id, icon: Icon, title, note }) => {
+                  const isSelected = paymentMethod === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      role="radio"
+                      aria-checked={isSelected}
+                      onClick={() => setPaymentMethod(id)}
+                      className={`relative border rounded-2xl sm:rounded-[2rem] p-6 sm:p-8 w-full max-w-sm bg-cream text-left transition-colors ${isSelected ? "border-ink-300" : "border-ink-200 hover:border-ink-300"}`}
+                    >
+                      {isSelected && (
+                        <div className="absolute -top-3 right-8 w-6 h-6 bg-brand-900 text-white rounded-full flex items-center justify-center border-4 border-cream box-content">
+                          <Check size={12} strokeWidth={4} />
+                        </div>
+                      )}
+                      <div className="flex items-start gap-3">
+                        <Icon size={20} className="text-ink-500 flex-shrink-0 mt-1" />
+                        <div>
+                          <p className="font-sans font-bold text-ink-900 mb-2">{title}</p>
+                          <p className="font-sans text-ink-500 leading-relaxed text-sm">{note}</p>
+                        </div>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
           </div>
 
@@ -409,9 +477,10 @@ export default function CheckoutPage() {
 
             <button
               onClick={handleCheckout}
-              className="w-full bg-brand-600 text-white font-bold text-base py-4 sm:py-5 rounded-xl hover:bg-brand-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 mb-4"
+              disabled={isPlacingOrder}
+              className="w-full bg-brand-600 text-white font-bold text-base py-4 sm:py-5 rounded-xl hover:bg-brand-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 mb-4 disabled:opacity-50"
             >
-              Secure Checkout
+              {paymentMethod === "cod" ? (isPlacingOrder ? "Placing Order..." : "Place Order (Cash on Delivery)") : "Secure Checkout"}
             </button>
 
             <div className="flex items-center justify-center gap-2 text-ink-400">

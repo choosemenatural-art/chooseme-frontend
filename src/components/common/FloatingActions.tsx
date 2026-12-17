@@ -33,7 +33,7 @@ export default function FloatingActions() {
 
       {/* WhatsApp */}
       <a
-        href="https://wa.me/917510638367"
+        href="https://wa.me/919567364459"
         target="_blank"
         rel="noopener noreferrer"
         className="pointer-events-auto w-11 h-11 md:w-14 md:h-14 rounded-full bg-brand-600 text-white shadow-lg shadow-brand-950/20 hover:bg-brand-700 hover:scale-110 transition-all duration-200 flex items-center justify-center motion-reduce:transition-none motion-reduce:transform-none"

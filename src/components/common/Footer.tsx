@@ -17,14 +17,14 @@ const contacts = [
   {
     icon: MapPin,
     label: "Visit us",
-    value: "Chooseme Sajin Land, Kadakkavoor\nThiruvanathapuram, Kerala",
-    href: "https://maps.google.com",
+    value: "Choose me natural soap\n13/208 A, Moochikkal,\nNear Mundakkulam Auditorium,\nMalappuram, 673638",
+    href: "https://www.google.com/maps/search/?api=1&query=Moochikkal%2C+Near+Mundakkulam+Auditorium%2C+Malappuram+673638",
   },
   {
     icon: Phone,
     label: "Call us",
-    value: "+91 7510638367",
-    href: "tel:+917510638367",
+    value: "+91 9567 364 459",
+    href: "tel:+919567364459",
   },
   {
     icon: Mail,
@@ -71,11 +71,11 @@ export default function Footer() {
 
           {/* Brand */}
           <div className="sm:col-span-2 md:col-span-5 flex flex-col items-start">
-            <Link href="/" className="inline-block mb-3 p-2 rounded-2xl bg-cream shadow-md shadow-black/20" aria-label="Choose Me Natural home">
+            <Link href="/" className="inline-block mb-3 p-2 rounded-2xl bg-cream shadow-md shadow-black/20" aria-label="Choose me natural soap home">
               <div className="relative w-[72px] h-[62px] sm:w-[84px] sm:h-[72px]">
                 <Image
                   src="/logo-transparent.png"
-                  alt="Choose Me Natural"
+                  alt="Choose me natural soap"
                   fill
                   sizes="84px"
                   className="object-contain"
@@ -149,7 +149,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-6 pt-3 border-t border-white/15 flex flex-col-reverse md:flex-row items-center justify-between gap-0.5 md:gap-3 text-center">
           <p className="font-sans text-[13px] sm:text-sm text-cream/60">
-            © {year} Choose Me Natural. All rights reserved.
+            © {year} Choose me natural soap. All rights reserved.
           </p>
           <ul className="flex items-center gap-x-5 gap-y-1 flex-wrap justify-center">
             {legalLinks.map(({ label, href }) => (

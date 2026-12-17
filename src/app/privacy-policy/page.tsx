@@ -14,10 +14,10 @@ export default function PrivacyPolicyPage() {
 
   return (
     <>
-      <title>Privacy Policy – Choose Me Natural</title>
+      <title>Privacy Policy – Choose me natural soap</title>
       <meta
         name="description"
-        content="Read the Privacy Policy of Choose Me Natural. Learn how we collect, use, and protect your data."
+        content="Read the Privacy Policy of Choose me natural soap. Learn how we collect, use, and protect your data."
       />
 
       <main id="top" className="flex-1 bg-cream">
@@ -71,7 +71,7 @@ export default function PrivacyPolicyPage() {
                   "opacity 0.6s ease 300ms, transform 0.6s ease 300ms",
               }}
             >
-              At Choose Me Natural, we value your privacy. This policy explains how we collect and use your data.
+              At Choose me natural soap, we value your privacy. This policy explains how we collect and use your data.
             </p>
           </div>
         </section>
@@ -148,7 +148,8 @@ export default function PrivacyPolicyPage() {
               <section>
                 <h2 className="text-2xl font-bold text-ink-900 mb-4">8. Contact Us</h2>
                 <p className="mb-2">Email: <a href="mailto:choosemenatural@gmail.com" className="text-brand-600 hover:text-brand-800 transition-colors">choosemenatural@gmail.com</a></p>
-                <p>Phone: <a href="tel:+917510638367" className="text-brand-600 hover:text-brand-800 transition-colors">+91 7510638367</a></p>
+                <p className="mb-2">Phone: <a href="tel:+919567364459" className="text-brand-600 hover:text-brand-800 transition-colors">+91 9567 364 459</a></p>
+                <p>Address: Choose me natural soap, 13/208 A, Moochikkal, Near Mundakkulam Auditorium, Malappuram, 673638</p>
               </section>
             </div>
           </div>

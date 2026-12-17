@@ -22,9 +22,9 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Choose Me Natural | Natural Personal Care",
-  description: "Choose Me Natural: natural, premium personal care for your everyday self-care ritual.",
-  applicationName: "Choose Me Natural",
+  title: "Choose me natural soap | Natural Personal Care",
+  description: "Choose me natural soap: natural, premium personal care for your everyday self-care ritual.",
+  applicationName: "Choose me natural soap",
 };
 
 import { CartProvider } from "../context/CartContext";

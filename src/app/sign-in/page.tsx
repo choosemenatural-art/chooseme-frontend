@@ -14,7 +14,7 @@ export default function SignInPage() {
 
         <div className="max-w-lg mx-auto relative z-10 w-full">
           <p className="font-sans font-bold text-xs uppercase tracking-[0.25em] text-brand-300 mb-6 md:mb-8">
-            CHOOSE ME NATURAL
+            CHOOSE ME NATURAL SOAP
           </p>
 
           <h1 className="font-serif font-normal text-4xl md:text-5xl lg:text-6xl text-cream leading-tight mb-6">

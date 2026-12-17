@@ -472,6 +472,15 @@ export default function ProfilePage() {
                             <p className="text-xs font-bold text-ink-500 uppercase tracking-widest mb-1">Order ID</p>
                             <p className="text-sm font-bold text-ink-900">#{order._id.substring(0, 8)}</p>
                           </div>
+                          <div>
+                            <p className="text-xs font-bold text-ink-500 uppercase tracking-widest mb-1">Payment</p>
+                            <p className="text-sm font-bold text-ink-900">
+                              {order.paymentMethod === 'cod' ? 'COD' : 'Razorpay'}
+                              <span className={`ml-2 inline-block text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${order.paymentStatus === 'completed' ? 'bg-brand-100 text-brand-700' : order.paymentStatus === 'failed' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800'}`}>
+                                {order.paymentStatus === 'completed' ? 'paid' : order.paymentStatus}
+                              </span>
+                            </p>
+                          </div>
                           <div className="flex-1 text-right min-w-[100px]">
                             <span className={`inline-block text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider ${order.orderStatus === 'delivered' ? 'bg-brand-100 text-brand-700' :
                               order.orderStatus === 'cancelled' ? 'bg-red-100 text-red-700' :

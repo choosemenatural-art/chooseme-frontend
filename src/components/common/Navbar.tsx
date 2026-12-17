@@ -155,11 +155,11 @@ export default function Navbar() {
 
       {/* ── Logo (Center on Mobile, Left on Desktop) ── */}
       <div className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 flex items-center z-10">
-        <Link href="/" className="flex-shrink-0 block p-1.5 rounded-2xl bg-cream shadow-md shadow-black/20" aria-label="Choose Me Natural home">
+        <Link href="/" className="flex-shrink-0 block p-1.5 rounded-2xl bg-cream shadow-md shadow-black/20" aria-label="Choose me natural soap home">
           <div className="relative h-[3.25rem] lg:h-[4.25rem] aspect-[769/664]">
             <Image
               src="/logo-transparent.png"
-              alt="Choose Me Natural"
+              alt="Choose me natural soap"
               fill
               sizes="80px"
               className="object-contain"
